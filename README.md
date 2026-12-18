@@ -13,7 +13,8 @@ Submitted for the **AI Officer (Founder's Office)** assignment at **Unicel Green
 | **Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): design, exact rules, data model, testing |
 | **API** | [`docs/API.md`](docs/API.md) · **Sample data**: [`docs/SAMPLE_DATA.md`](docs/SAMPLE_DATA.md) |
 | **Plain-text documentation** | [`DOCUMENTATION.txt`](DOCUMENTATION.txt): everything above in one text file |
-| **Live app** | _add deployment URL_ · **Demo video**: _add link_ |
+| **Live app** | **https://unicel-procurement-ai.onrender.com** (free tier: the first visit may take ~1 minute to wake) |
+| **Demo video** | [`demo/Demo_Walkthrough.mp4`](demo/Demo_Walkthrough.mp4): a 3-minute narrated walkthrough · script in [`demo/narration.txt`](demo/narration.txt) |
 
 ---
 
@@ -231,9 +232,11 @@ gaps, raised as clarifications to resolve before the PO.
 │   ├── run_samples.py        Runs both pipelines live and writes sample_outputs/
 │   ├── check_extraction.py   Verifies a live run against ground truth
 │   ├── make_results_pdf.py   Builds Results_Report.pdf from the recorded run
-│   └── screenshots.py        Captures documentation screenshots
+│   ├── screenshots.py        Captures documentation screenshots
+│   └── make_demo_video.py    Builds the narrated demo video from the screenshots
 ├── tests/                    pytest: engines, reports, API (ground-truth fixtures)
 ├── docs/                     WALKTHROUGH · ARCHITECTURE · API · SAMPLE_DATA · screenshots
+├── demo/                     Demo_Walkthrough.mp4 · narration.txt
 ├── Results_Report.pdf        Results of both tasks
 ├── DOCUMENTATION.txt         Complete plain-text documentation
 ├── Dockerfile · render.yaml  Deployment
