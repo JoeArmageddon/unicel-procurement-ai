@@ -1,0 +1,1566 @@
+====================================================================================================
+                         PROCUREMENT INTELLIGENCE - COMPLETE DOCUMENTATION                          
+       AI for a manufacturer's money flows: vendor bid evaluation and invoice 3-way matching        
+  Assignment for the AI Officer (Founder's Office) role, Unicel Greens Pvt. Ltd. - Kshitij Takiar   
+         Generated 18 December 2026 from the Markdown sources by scripts/make_text_docs.py          
+====================================================================================================
+
+CONTENTS
+--------
+  PART 1 - OVERVIEW (README)    (README.md)
+  PART 2 - WALKTHROUGH    (docs/WALKTHROUGH.md)
+  PART 3 - ARCHITECTURE    (docs/ARCHITECTURE.md)
+  PART 4 - API REFERENCE    (docs/API.md)
+  PART 5 - SAMPLE DOCUMENTS    (docs/SAMPLE_DATA.md)
+
+
+####################################################################################################
+                                     PART 1 - OVERVIEW (README)                                     
+                                        (source: README.md)                                         
+####################################################################################################
+
+PROCUREMENT INTELLIGENCE
+========================
+
+AI for a manufacturer's money flows: vendor bid evaluation and invoice 3-way matching.
+
+Submitted for the AI Officer (Founder's Office) assignment at Unicel Greens Pvt. Ltd. by Kshitij
+Takiar.
+
+[Screenshot: docs/screenshots/03_bid_result.png]
+
+  * Results report (PDF)
+    Results_Report.pdf: the outcome of both tasks, verified against planted problems
+
+  * Walkthrough
+    docs/WALKTHROUGH.md: a screen-by-screen tour, with a 5-minute demo script
+
+  * Architecture
+    docs/ARCHITECTURE.md: design, exact rules, data model, testing
+
+  * API
+    docs/API.md | Sample data: docs/SAMPLE_DATA.md
+
+  * Plain-text documentation
+    DOCUMENTATION.txt: everything above in one text file
+
+  * Live app
+    add deployment URL | Demo video: add link
+
+Contents
+--------
+
+  1. The assignment and what was built
+  2. Results at a glance
+  3. Quick start
+  4. Task 1: Bid evaluation
+  5. Task 2: Invoice 3-way match
+  6. How it works
+  7. Why the results can be trusted
+  8. Project structure
+  9. Configuration
+  10. Deployment
+  11. Development and testing
+  12. Cost and performance
+  13. Limitations and roadmap
+
+1. The assignment and what was built
+------------------------------------
+
+  * Assignment brief: Task 1: an AI-powered manufacturing project intelligence platform that
+      processes vendor quotations, technical specifications, BOQs and related project documents,
+      supports techno-commercial evaluation, identifies discrepancies, compares specifications,
+      highlights cost-optimisation opportunities and generates structured reports
+    Delivered: Bid evaluation. Reads a BOQ, specification and any number of quotations (PDF/Excel,
+      any layout). Checks every offer item by item against the spec, catches arithmetic, total,
+      quantity, GST and missing-item errors, normalises bids to a like-for-like cost, finds split-
+      award and negotiation savings, and writes an award recommendation. Exports Excel, HTML and PDF
+      reports.
+
+  * Assignment brief: Task 2: identify a business problem in another function and build a working AI
+      solution that shows its value
+    Delivered: Invoice 3-way match (Finance / Accounts payable). Reads the purchase order, goods-
+      receipt register and vendor invoices. Matches them line by line, catches over-billed rates,
+      billing past the accepted quantity, over-PO billing and renumbered duplicates, decides approve
+      / hold / reject with the exact payable amount, and drafts the vendor email for every
+      exception.
+
+  * Assignment brief: Working application or prototype
+    Delivered: One web application (FastAPI with a hand-built frontend) running both tasks, with
+      live progress, editable rules and saved runs
+
+  * Assignment brief: Source code and technical architecture
+    Delivered: This repository | docs/ARCHITECTURE.md
+
+  * Assignment brief: Deployment instructions and sample outputs
+    Delivered: Deployment | sample_outputs/ | Results_Report.pdf
+
+The two tasks share one document-reading engine and one design: Claude reads and judges; code
+counts. That shows the approach carries from projects to finance with little extra work.
+
+2. Results at a glance
+----------------------
+
+From the recorded live run on the representative sample documents (sample_outputs/):
+
+Task 1: 11 kV / LT electrical package, 10 BOQ items, 3 bids
+
+  * Recommendation
+    Award to Northgrid Switchgear & Cables LLP at Rs 50,93,286 normalised (ex-GST), the only bid
+      that meets the specification, warranty and delivery terms
+
+  * Lowest-looking bid
+    Shreeji at Rs 47.2 L normalised is not eligible: a 20 kA switchgear panel against a 25 kA spec,
+      an undersized capacitor bank, a thinner cable tray, a missing item, and failing terms
+
+  * Negotiation potential
+    Rs 3,61,800, by bringing the winner down to the lowest compliant competitor rates, line by line
+
+  * Split award
+    Saves Rs 77,296 on paper; the recommendation explains why it isn't worth the interface risk
+
+  * Errors caught
+    Vendor arithmetic error (Rs 18,000), a stated total overstated by Rs 60,000, a short-quoted
+      quantity, wrong GST, undeclared deviations
+
+Task 2: one PO, two deliveries, three invoices
+
+  * Decisions
+    1 approve | 1 hold | 1 reject
+
+  * Stopped before payment
+    Rs 21.03 L including GST: a renumbered duplicate invoice (Rs 17.43 L ex-GST) plus over-billing
+      (Rs 38,900 ex-GST)
+
+  * Outputs
+    A note for the AP clerk per invoice, ready-to-send vendor emails, and upstream process fixes
+
+Accuracy: all 16 of 16 planted problems were caught, and every extracted quantity, rate, amount, GST
+rate and subtotal matches the source documents exactly (see section 7).
+
+3. Quick start
+--------------
+
+Requirements: Python 3.12, and an Anthropic API key for live runs. Saved runs work without one.
+
+    git clone https://github.com/JoeArmageddon/unicel-procurement-ai.git && cd unicel-procurement-ai
+    python3.12 -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    cp .env.example .env          # paste your key: ANTHROPIC_API_KEY=sk-ant-...
+    uvicorn server:app --reload   # → http://localhost:8000
+
+In the app:
+
+  1. Open Bid evaluation and click Open saved sample run. The recorded result loads instantly, with
+     no API call.
+  2. Or click Run evaluation for a live run on the sample package (~2 minutes).
+  3. Repeat on Invoice 3-way match.
+  4. Switch to Upload your own to try your own documents.
+
+With Docker:
+
+    docker build -t procurement-ai .
+    docker run -p 8000:8000 -e ANTHROPIC_API_KEY=sk-ant-... procurement-ai
+
+4. Task 1: Bid evaluation
+-------------------------
+
+Input: a BOQ (XLSX / PDF / CSV), one or more specification files, and two or more vendor quotations
+in any layout.
+
+What it does:
+
+  1. Extracts every BOQ item, every spec requirement (one parameter per entry, including approved
+     makes) and every quoted line, mapped to the BOQ, along with commercial terms (freight, advance,
+     pre-dispatch payment, delivery, warranty, validity). Numbers are copied as printed.
+  2. Checks compliance item by item against the spec. Each item is compliant, deviation, unclear or
+     not quoted. Each deviation has a severity (critical / major / minor) and the supporting quote
+     from the offer.
+  3. Finds discrepancies in code: line arithmetic, stated totals, quantities against the BOQ, GST
+     rates, missing items, advances, freight.
+  4. Normalises bids to a like-for-like cost: priced at BOQ quantities, missing items loaded at the
+     highest rate quoted by others, unpriced freight loaded, and the cost of money paid before
+     delivery included.
+  5. Optimises: eligibility, the lowest compliant rate (L1) per item, the split-award saving, and
+     negotiation targets benchmarked only against compliant offers.
+  6. Recommends: Claude writes the award memo (ranking, strategy, negotiation points,
+     clarifications, risks) using only the computed figures.
+
+Outputs: the dashboard (verdict, vendor cards, comparison matrix, findings, savings, recommendation,
+compliance, extracted data), an Excel workbook (six sheets), an HTML report and the results PDF.
+
+  * [Screenshot: docs/screenshots/04_bid_findings.png]
+    [Screenshot: docs/screenshots/05_bid_savings.png]
+
+5. Task 2: Invoice 3-way match
+------------------------------
+
+Problem. In a project-heavy manufacturer, part deliveries, rejected material, rate changes and re-
+sent invoices pile up around sites. Checking each invoice against the PO and what stores actually
+accepted is slow, so invoices often get paid on the vendor's figures. As an illustration: if 0.2% of
+spend leaks through over-billing or duplicates, that is Rs 10 lakh a year on Rs 50 crore of
+purchases, before counting the clerk hours.
+
+What it does:
+
+  1. Extracts the PO, the GRN register (accepted versus received quantities) and each invoice, with
+     lines mapped to PO lines.
+  2. Matches in code:
+     - duplicates, including renumbered ones
+     - PO reference and GSTIN
+     - rate against the PO, within a tolerance
+     - billed against accepted quantity
+     - cumulative billing against the PO quantity
+     - arithmetic
+  3. Decides APPROVE / HOLD / REJECT and computes the exact payable and blocked amounts.
+  4. Explains: Claude writes a note for the AP clerk, a ready-to-send vendor email for every
+     exception, and process insights for Purchase and Stores.
+
+[Screenshot: docs/screenshots/08_invoice_result.png]
+
+6. How it works
+---------------
+
+    documents -> Claude: extraction (schema-validated, numbers as printed)
+              -> Claude: spec compliance (verdict + severity + evidence)
+              -> Python: checks · normalisation · eligibility · L1 · split · negotiation   (Task 1)
+                 Python: duplicates · PO/GSTIN · price · qty vs GRN · qty vs PO          (Task 2)
+              -> Claude: recommendation / clerk notes / vendor emails (from computed figures only)
+              -> dashboard · Excel · HTML · PDF
+
+  * Concern: Reading varied PDF / Excel layouts
+    Handled by: Claude (native PDF input)
+    Why: No per-vendor templates; scanned pages work
+
+  * Concern: Structure
+    Handled by: Structured outputs (Pydantic schemas)
+    Why: Validated data, never free text
+
+  * Concern: Every number (totals, savings, payables)
+    Handled by: Python
+    Why: Auditable, repeatable, unit-tested
+
+  * Concern: Engineering judgement (is 20 kA OK for a 25 kA spec?)
+    Handled by: Claude, high effort
+    Why: Needs domain reading; evidence is quoted
+
+  * Concern: Award memo, vendor emails
+    Handled by: Claude
+    Why: Uses only the figures it is given
+
+Stack: Python 3.12 | FastAPI | Anthropic Python SDK (claude-opus-5-5, structured outputs, adaptive
+effort, server-side fallback) | Pydantic | openpyxl | pytest. The frontend is hand-written HTML, CSS
+and JavaScript with no build step. Runs execute as background jobs with live progress polling.
+
+Full details: docs/ARCHITECTURE.md.
+
+7. Why the results can be trusted
+---------------------------------
+
+  1. Ground truth. The sample documents are generated from known data (scripts/sample_data.py) with
+     16 problems planted deliberately, so every expected answer is known in advance.
+  2. Extraction check. scripts/check_extraction.py compares a live run with that data: every
+     quantity, rate, printed amount, GST rate and subtotal, the planted technical deviations, and
+     the three invoice decisions. Result on the recorded run: all match.
+  3. Unit tests. 18 tests cover the deterministic engines, the reports and the API.
+  4. Copy, don't correct. Claude transcribes the vendor's numbers as printed, so vendor errors
+     surface instead of being silently fixed.
+  5. No generated numbers. Every figure in the dashboard, reports and Claude's own prose comes from
+     the computed analysis.
+
+What the live run caught, beyond the planted problems: Claude flagged that Voltaris's quote does not
+confirm the copper-bonded earthing electrode, or CEIG (electrical inspector) approval liaison within
+installation. Both are real gaps, raised as clarifications to resolve before the PO.
+
+8. Project structure
+--------------------
+
+    .
+    ├-- server.py                 FastAPI: background jobs, progress, JSON views, reports, static UI
+    ├-- static/                   Frontend: index.html · app.css · app.js (no build step)
+    ├-- core/
+    │   ├-- llm.py                Claude client: structured outputs, fallback, errors, usage/cost
+    │   ├-- files.py              PDF → document block; XLSX/CSV → text
+    │   ├-- persist.py            Save/load runs (Claude outputs only; analysis recomputed)
+    │   ├-- quotes/               Task 1
+    │   │   ├-- schemas.py        Boq, Spec, Quote, VendorCompliance, Recommendation
+    │   │   ├-- pipeline.py       Prompts and orchestration (parallel extraction and compliance)
+    │   │   ├-- analysis.py       Deterministic engine: checks, normalisation, eligibility, savings
+    │   │   └-- report.py         Excel workbook and HTML report
+    │   └-- ap/                   Task 2
+    │       ├-- schemas.py        PurchaseOrder, GrnRegister, Invoice, APNarrative
+    │       ├-- pipeline.py       Prompts, orchestration, Excel report
+    │       └-- match.py          Deterministic 3-way match and duplicate detection
+    ├-- samples/                  Representative documents (fictitious): task1_quotes/, task2_invoices/
+    ├-- sample_outputs/           Recorded live run: JSON, Excel, HTML
+    ├-- scripts/
+    │   ├-- sample_data.py        Ground truth for the samples, with planted problems
+    │   ├-- make_samples.py       Generates the sample PDFs and spreadsheets
+    │   ├-- run_samples.py        Runs both pipelines live and writes sample_outputs/
+    │   ├-- check_extraction.py   Verifies a live run against ground truth
+    │   ├-- make_results_pdf.py   Builds Results_Report.pdf from the recorded run
+    │   └-- screenshots.py        Captures documentation screenshots
+    ├-- tests/                    pytest: engines, reports, API (ground-truth fixtures)
+    ├-- docs/                     WALKTHROUGH · ARCHITECTURE · API · SAMPLE_DATA · screenshots
+    ├-- Results_Report.pdf        Results of both tasks
+    ├-- DOCUMENTATION.txt         Complete plain-text documentation
+    ├-- Dockerfile · render.yaml  Deployment
+    └-- requirements*.txt · .env.example
+
+9. Configuration
+----------------
+
+  * Variable: ANTHROPIC_API_KEY
+    Default: (none)
+    Purpose: Claude API key, from the environment or .env (git-ignored). Visitors can also supply
+      their own in the UI.
+
+  * Variable: CLAUDE_MODEL
+    Default: claude-opus-5-5
+    Purpose: Model override
+
+  * Variable: ALLOW_SAVE
+    Default: 1
+    Purpose: Set to 0 on public deployments to stop visitors overwriting the saved sample runs
+
+  * Variable: PORT
+    Default: 8000
+    Purpose: Port used by the Docker image
+
+Evaluation rules are set per run in the UI (or through the settings parameter of the API):
+
+Task   Rule                                    Default
+----   -------------------------------------   ---------
+1      Applicable GST                          18%
+1      Freight loading when freight is extra   2.5%
+1      Cost of capital for advances            12% p.a.
+1      Maximum advance                         20%
+1      Required delivery                       12 weeks
+1      Minimum warranty                        18 months
+2      Price tolerance                         0.5%
+2      Quantity tolerance                      0%
+
+10. Deployment
+--------------
+
+Render (recommended, free tier):
+
+  1. Push this repository to GitHub.
+  2. In Render, choose New -> Blueprint and select the repository. render.yaml builds the Docker
+     image, sets ALLOW_SAVE=0, and asks for ANTHROPIC_API_KEY.
+  3. Open the URL Render gives you. Free instances sleep when idle; the first request takes about a
+     minute to wake.
+
+Any Docker host (Railway, Fly.io, a VM):
+
+    docker build -t procurement-ai .
+    docker run -d -p 8000:8000 -e ANTHROPIC_API_KEY=sk-ant-... -e ALLOW_SAVE=0 procurement-ai
+
+Runs execute as background jobs, so platforms with short HTTP timeouts are fine. Serverless function
+hosts with 10-26 second limits are not suitable for the AI calls themselves.
+
+  | A deployment with a server-side key lets anyone with the link trigger paid runs (about $0.85
+  | for both tasks). Remove the server key so visitors bring their own, or add authentication,
+  | if the link will be shared widely.
+
+11. Development and testing
+---------------------------
+
+    pip install -r requirements-dev.txt
+    pytest -q                              # 18 tests, no API calls
+
+    python scripts/make_samples.py         # regenerate sample documents
+    python scripts/run_samples.py          # live run of both tasks → sample_outputs/   (~$0.85)
+    python scripts/check_extraction.py     # verify that run against ground truth
+    python scripts/make_results_pdf.py     # rebuild Results_Report.pdf (needs Google Chrome)
+    python scripts/screenshots.py          # recapture docs/screenshots (server on :8601, Chrome, Pillow)
+
+Continuous integration (.github/workflows/tests.yml) runs the test suite on every push.
+
+12. Cost and performance
+------------------------
+
+                        Claude calls   Tokens in / out   Approx. cost   Time
+---------------------   ------------   ---------------   ------------   ------
+Task 1 (3 quotations)   9              52,812 / 22,624   $0.66          ~2 min
+Task 2 (3 invoices)     6              18,500 / 5,439    $0.18          ~1 min
+
+Each extra vendor adds two calls (extraction and compliance); each extra invoice adds one. Changing
+evaluation rules costs nothing, because results are recomputed from stored extractions.
+
+13. Limitations and roadmap
+---------------------------
+
+Current limitations:
+
+  - One PO per Task 2 batch.
+  - Approved makes and GST rates come from the specification rather than an item master.
+  - No historical price benchmark.
+  - Runs are kept in memory, with no database, accounts or audit log.
+
+Next for production:
+
+  1. ERP integration (Tally / SAP Business One / Zoho Books) to pull POs, GRNs and vendor masters.
+  2. Item master as the source of truth for makes, HSN codes and GST rates.
+  3. A historical rate database for benchmarking.
+  4. An approval workflow with an audit trail, and email ingestion of quotes and invoices.
+  5. An evaluation set of past bids and invoices with known outcomes, run on every prompt or model
+     change.
+
+All sample vendors, makes, GSTINs and prices are fictitious and were created for this assignment.
+
+
+####################################################################################################
+                                        PART 2 - WALKTHROUGH                                        
+                                   (source: docs/WALKTHROUGH.md)                                    
+####################################################################################################
+
+WALKTHROUGH
+===========
+
+This is a guided tour of the application, screen by screen. It shows what an evaluator sees, what
+each element means, and how to run each task on the sample documents or on your own files.
+
+  - Ten-minute tour, no API key needed: sections 1 to 4 use the recorded live run.
+  - Live run: section 5.
+  - Your own documents: section 6.
+
+All screenshots below come from the recorded live run in sample_outputs/, captured with
+scripts/screenshots.py.
+
+Contents
+--------
+
+  1. Overview page
+  2. Task 1: Bid evaluation
+  3. Task 2: Invoice 3-way match
+  4. Architecture page
+  5. Running a live evaluation
+  6. Using your own documents
+  7. Changing the evaluation rules
+  8. Reports and exports
+  9. A suggested 5-minute demo script
+
+1. Overview page
+----------------
+
+[Screenshot: screenshots/01_overview.png]
+
+The landing page explains the two tools and the design principle behind them:
+
+  - 01 Bid evaluation: the manufacturing project intelligence platform asked for in Task 1.
+  - 02 Invoice 3-way match: the cross-functional solution for Task 2 (Finance / Accounts payable).
+  - "Claude does / Code does": Claude reads the documents and makes the judgement calls. Every rupee
+    figure is computed by plain, unit-tested Python, so the model never makes up a total.
+
+The sidebar has the two tasks, the Architecture page, and the Claude API status button at the bottom
+left:
+
+  - A green dot means the server has a key configured.
+  - An amber dot means no key: saved runs still work, and you can paste your own key there.
+
+2. Task 1: Bid evaluation
+-------------------------
+
+2.1 Inputs
+
+[Screenshot: screenshots/02_bid_inputs.png]
+
+  - Documents: switch between the Sample package and Upload your own. The sample package is an 11 kV
+    / LT electrical package for a new production line: a BOQ (Excel), a technical specification
+    (PDF) and three vendor quotations (PDF). Every file name is a link, so you can open the source
+    document and compare it with the output.
+  - Evaluation rules: the six commercial rules the evaluation applies (see section 7).
+  - Run evaluation starts a live run with Claude. Open saved sample run loads the recorded live run
+    instantly, with no API call.
+
+2.2 The result
+
+[Screenshot: screenshots/03_bid_result.png]
+
+Reading the page from the top:
+
+  1. Recommended single award. The vendor to award, with its normalised cost. The paragraph below is
+     Claude's executive summary, written only from the computed figures.
+  2. Four headline numbers:
+     - Split-award saving: how much cheaper it would be to buy each item from the cheapest
+       compliant, eligible vendor instead of giving everything to one vendor.
+     - Negotiation potential: how much the recommended vendor's price would drop if every line came
+       down to the lowest compliant rate quoted by anyone.
+     - High-severity findings: problems that change the decision (spec failures, missing items,
+       arithmetic and total errors).
+     - Bids eligible for award: bids where every item meets the spec and warranty and delivery meet
+       the minimums.
+  3. Award strategy. Claude's reasoning on single versus split award. On the sample it recommends a
+     single award: the split saving (Rs 77k) is small next to the interface risk, and negotiation is
+     worth about 4.7 times more.
+  4. Bids, normalised. One card per vendor, ranked:
+     - Eligible / Not eligible as offered, and how many items comply.
+     - Normalised cost: what the bid really costs, ex-GST, once it is priced at BOQ quantities,
+       missing items are added at the highest rate quoted by others, unpriced freight is loaded, and
+       the cost of paying money in advance is included. The line underneath shows the quoted figure
+       and the net adjustment.
+     - The coloured bar splits that cost into price, missing-item loading (red), freight (amber) and
+       cost of advance (blue).
+     - Delivery / Advance / Warranty, in red when they break the rules.
+     - Counts of high / medium / low findings, and whether freight is included.
+  5. Item comparison (default tab). Every BOQ line against every vendor:
+     - Green with "L1": the lowest rate that meets the specification.
+     - Red: the offer deviates from the specification; the deviation is printed in the cell.
+     - Hatched grey: not quoted.
+     - "qty 400" in red: the vendor quoted a different quantity from the BOQ.
+
+2.3 Findings
+
+[Screenshot: screenshots/04_bid_findings.png]
+
+Every problem found, sorted by severity, and filterable by severity and vendor. Each finding has a
+type and, where relevant, a rupee impact:
+
+  * Type: technical
+    What it means: The offer does not meet a specification parameter (Claude's judgement, with
+      evidence)
+
+  * Type: arithmetic
+    What it means: A line's printed amount != quantity x rate
+
+  * Type: total
+    What it means: The stated subtotal != the sum of the printed lines
+
+  * Type: quantity
+    What it means: The quoted quantity != the BOQ quantity
+
+  * Type: gst
+    What it means: The GST rate differs from the applicable rate
+
+  * Type: missing item
+    What it means: A BOQ item was not quoted
+
+  * Type: commercial
+    What it means: Payment, freight, warranty, delivery, validity or eligibility issues
+
+  * Type: clarification
+    What it means: The offer is silent on a specified parameter; confirm before issuing the PO
+
+2.4 Savings
+
+[Screenshot: screenshots/05_bid_savings.png]
+
+  - Single award vs split award: the best single vendor compared with buying each item from the
+    cheapest compliant, commercially eligible vendor. The chips show which vendor each item would go
+    to.
+  - Negotiation targets: for each line where the recommended vendor is above the lowest compliant
+    rate, the target rate, the vendor whose compliant offer sets that benchmark, and the saving.
+    Non-compliant prices are never used as benchmarks.
+
+2.5 Recommendation
+
+[Screenshot: screenshots/06_bid_recommendation.png]
+
+Claude's award memo in four parts: vendor ranking with rationale, negotiation points with concrete
+targets, clarifications to seek before the PO, and risks.
+
+2.6 Spec compliance
+
+[Screenshot: screenshots/07_bid_spec_compliance.png]
+
+The item-by-item technical verdict for each vendor: status (compliant / deviation / unclear / not
+quoted), each deviation with required vs offered and severity (critical / major / minor), and the
+evidence quoted from the offer. Commercial checks (warranty, delivery, validity, and so on) follow
+the items.
+
+The Extracted data tab (not pictured) shows each vendor's commercial terms as Claude read them, and
+every specification requirement it extracted. Use it to audit the extraction against the source
+PDFs.
+
+3. Task 2: Invoice 3-way match
+------------------------------
+
+[Screenshot: screenshots/08_invoice_result.png]
+
+The problem it solves. Around project sites, part deliveries, rejected material, rate changes and
+re-sent invoices pile up. Checking each invoice against the purchase order and the goods receipt is
+slow, so invoices often get paid on the vendor's figures. The three cards at the top of the page
+state the problem, the cost and the fix.
+
+The sample batch is one cable purchase order, a goods-receipt (GRN) register with two receipts (one
+with 20 m rejected), and three invoices.
+
+The result:
+
+  1. Headline. The amount stopped before payment (including GST), and the count of approve / hold /
+     reject decisions. Then Claude's summary for the finance head, and four figures: invoices
+     checked, billed, payable now, blocked.
+  2. One card per invoice, worst first:
+     - The decision badge, the invoice number and date, and billed / payable / blocked amounts.
+     - A note for the accounts-payable clerk: what is wrong and what to do.
+     - Exceptions, each tagged by kind: duplicate, price, qty vs grn, qty vs po, no grn, arithmetic,
+       po ref, gstin, unmatched line.
+     - A line table: billed quantity and rate against what stores accepted and the PO rate, and the
+       payable value. Mismatches are shown in red.
+     - A drafted vendor email with a Copy email button, for every held or rejected invoice.
+  3. Process insights: patterns worth fixing upstream (for example, stores accepting quantities
+     beyond the PO).
+  4. PO line status: PO quantity, accepted, billed and open quantity per line.
+
+On the sample:
+
+  * Invoice: KCL/26-27/1042
+    Decision: APPROVE
+    Why: Matches the PO and the GRN on every line
+
+  * Invoice: KCL/26-27/1107
+    Decision: HOLD
+    Why: Rate Rs 1,195 vs PO Rs 1,150; 400 m billed vs 380 m accepted; quantities beyond the PO
+
+  * Invoice: KCL-26-27-1042R
+    Decision: REJECT
+    Why: A renumbered duplicate of 1042: same date, lines and value
+
+4. Architecture page
+--------------------
+
+[Screenshot: screenshots/09_architecture.png]
+
+  - The pipeline: inputs -> Claude extraction and spec compliance -> deterministic checks and
+    optimisation -> recommendation and outputs.
+  - Who does what: which concerns Claude handles, which Python handles, and why.
+  - Controls built in.
+  - Stack, the job model, and next steps for production.
+
+Full details: ARCHITECTURE.md.
+
+5. Running a live evaluation
+----------------------------
+
+  1. Make sure a Claude API key is available. Either the server has one (sidebar dot is green), or
+     click the sidebar button and paste your own key. It is stored only in your browser.
+  2. Open Bid evaluation with Sample package selected, and click Run evaluation.
+  3. A progress card lists each step as it happens:
+     - Reading BOQ
+     - Reading the specification and quotes in parallel
+     - Checking each bid against the specification
+     - Computing comparison, discrepancies and savings
+     - Writing the recommendation
+  4. After about 2 minutes (about $0.66 in API usage), the result appears below, labelled live run.
+  5. Do the same on Invoice 3-way match with Run match: about 1 minute (about $0.18).
+
+Running the same documents again can change the wording of Claude's text slightly. The numbers will
+not change, because they are computed, not generated.
+
+6. Using your own documents
+---------------------------
+
+Bid evaluation: choose Upload your own and drop in:
+
+  * Slot: Bill of quantities
+    Accepted: XLSX, PDF, CSV
+    Notes: One item per row with number, description, unit and quantity
+
+  * Slot: Technical specification
+    Accepted: PDF, XLSX, TXT (one or more)
+    Notes: Item-wise requirements and commercial conditions
+
+  * Slot: Vendor quotations
+    Accepted: PDF, XLSX (at least two)
+    Notes: One file per vendor, in any layout
+
+Invoice 3-way match: a purchase order (PDF/XLSX), a goods-receipt register or GRN documents
+(XLSX/PDF/CSV), and one or more invoices (PDF/XLSX). The current version handles one PO per batch.
+
+Scanned PDFs work through Claude's native PDF reading. Documents up to about 100 pages each are
+comfortable.
+
+7. Changing the evaluation rules
+--------------------------------
+
+Open Evaluation rules on either page. A change recomputes the whole result instantly and without new
+AI calls, because only Claude's reading of the documents is stored and every number is recomputed
+from it.
+
+Bid evaluation:
+
+Rule                           Default   Effect
+----------------------------   -------   --------------------------------------------------
+Applicable GST %               18        Lines charged at a different rate are flagged
+Freight loading if extra (%)   2.5       Added to bids that exclude freight, for comparison
+Cost of capital (% p.a.)       12        Prices money paid before delivery
+Max advance allowed (%)        20        Advances above this are flagged
+Required delivery (weeks)      12        Longer delivery makes a bid ineligible
+Minimum warranty (months)      18        Shorter warranty makes a bid ineligible
+
+Invoice match: price tolerance (default 0.5%) and quantity tolerance (default 0%).
+
+Try this: set Required delivery to 16 weeks and Minimum warranty to 12 months. Shreeji's commercial
+terms then pass, but it stays ineligible because of its technical deviations. That shows the two
+gates work independently.
+
+8. Reports and exports
+----------------------
+
+  * Export: Excel report (Task 1)
+    Where: Result header
+    Contents: Recommendation, Summary, Comparison (colour-coded), Discrepancies, Spec compliance,
+      Savings sheets
+
+  * Export: HTML report (Task 1)
+    Where: Result header
+    Contents: A printable single-page report
+
+  * Export: Excel report (Task 2)
+    Where: Result header
+    Contents: Decisions, Vendor emails, PO line status sheets
+
+  * Export: Results PDF
+    Where: Results_Report.pdf in the repository root
+    Contents: The full results of both tasks, with verification against planted problems
+
+Reports always reflect the rules currently set on the page.
+
+9. A suggested 5-minute demo script
+-----------------------------------
+
+  * Time: 0:00
+    Screen: Overview
+    What to say: Two tools for a manufacturer's money flows. Claude reads and judges; code does
+      every number.
+
+  * Time: 0:30
+    Screen: Bid evaluation -> inputs
+    What to say: A real-shaped package: BOQ, spec and three quotes. Open one quote PDF to show it is
+      a normal document.
+
+  * Time: 1:00
+    Screen: Click Run evaluation
+    What to say: Show live progress, then switch to the saved run to save time.
+
+  * Time: 1:30
+    Screen: Result header
+    What to say: The cheapest-looking bid is not the right one. Northgrid is the only eligible bid.
+
+  * Time: 2:00
+    Screen: Vendor cards
+    What to say: Normalisation: short quantities, missing items, freight and advances are priced in.
+
+  * Time: 2:30
+    Screen: Item comparison
+    What to say: Red cells are spec failures, for example 20 kA offered against 25 kA required.
+
+  * Time: 3:00
+    Screen: Savings
+    What to say: Split award Rs 77k vs negotiation Rs 3.6 L. The recommendation explains why it
+      doesn't split.
+
+  * Time: 3:30
+    Screen: Rules
+    What to say: Change a rule and the page recomputes instantly, with no AI cost.
+
+  * Time: 4:00
+    Screen: Invoice match
+    What to say: Rs 21 L stopped: a renumbered duplicate and over-billing. Show the drafted email.
+
+  * Time: 4:40
+    Screen: Architecture
+    What to say: Why it can be trusted: schemas, as-printed extraction, tests, ground-truth check.
+
+
+####################################################################################################
+                                       PART 3 - ARCHITECTURE                                        
+                                   (source: docs/ARCHITECTURE.md)                                   
+####################################################################################################
+
+ARCHITECTURE
+============
+
+This document explains how the system is built, why it is built that way, and the exact rules it
+applies. For a screen-by-screen tour, see WALKTHROUGH.md. For the HTTP interface, see API.md.
+
+Contents
+--------
+
+  1. Design principles
+  2. System overview
+  3. Task 1 pipeline: bid evaluation
+  4. Task 2 pipeline: invoice 3-way match
+  5. How Claude is used
+  6. Data model
+  7. Deterministic rules
+  8. Application layer
+  9. Persistence and reproducibility
+  10. Verification and testing
+  11. Failure handling
+  12. Security and privacy
+  13. Cost and performance
+  14. Limitations
+  15. Production roadmap
+
+1. Design principles
+--------------------
+
+  1. Model reads, code counts. Claude turns unstructured documents into validated structures and
+     makes engineering judgements. All arithmetic, normalisation, ranking, savings and payable
+     amounts are plain Python, covered by unit tests. Every rupee figure in the product can be
+     traced to a formula.
+  2. Copy, don't correct. Extraction prompts tell Claude to copy quantities, rates, line amounts and
+     totals exactly as printed. Otherwise the model would quietly fix the vendor's arithmetic and
+     the discrepancy would vanish.
+  3. Evidence with every verdict. Each compliance verdict carries the parameter, the required value,
+     the offered value, a severity, and a quote from the offer that supports it.
+  4. Narrative only from computed figures. The award memo, clerk notes and vendor emails are written
+     from the computed analysis. Claude is told to use only the figures given.
+  5. Silence is a question, not a failure. When a quotation does not restate a spec parameter, the
+     item stays acceptable but becomes a clarification to resolve before the PO. This matches normal
+     procurement practice and avoids disqualifying every bid for brevity.
+  6. Rules are the business's, not the model's. GST rate, maximum advance, cost of capital,
+     delivery, warranty and matching tolerances are explicit, editable settings, applied by code.
+
+2. System overview
+------------------
+
+     Browser (static/: HTML + CSS + JS, no build step)
+       │  upload / choose samples, poll progress, render results, change rules
+       ▼
+     FastAPI (server.py)
+       │  POST /api/{quotes|invoices}/run  → background job (thread)
+       │  GET  /api/jobs/{id}              → live progress
+       │  GET  /api/runs/{id}?settings=    → results recomputed for the given rules
+       ▼
+     core/
+       ├-- files.py      PDF → Claude document block; XLSX/CSV → text
+       ├-- llm.py        Claude client: schema-validated calls, fallback, errors, usage
+       ├-- quotes/       Task 1: schemas, pipeline, analysis engine, Excel/HTML report
+       ├-- ap/           Task 2: schemas, pipeline (+Excel), 3-way match engine
+       └-- persist.py    save/load runs (Claude outputs only)
+       ▼
+     Anthropic API (claude-opus-5-5)
+
+3. Task 1 pipeline: bid evaluation
+----------------------------------
+
+    BOQ --> [Claude] BOQ extraction -------------┐
+                                                 ▼
+    Spec -> [Claude] Spec extraction ------> (parallel)
+    Quote A > [Claude] Quote extraction ---┤   mapped to BOQ items
+    Quote B > [Claude] Quote extraction ---┤
+    Quote C > [Claude] Quote extraction ---┘
+                                                 ▼
+              [Claude] Spec compliance, one call per vendor (parallel)
+                                                 ▼
+              [Python] analyse(): checks → normalisation → eligibility →
+                       L1 → split award → negotiation targets
+                                                 ▼
+              [Claude] Recommendation, from the computed analysis only
+                                                 ▼
+              JSON view → dashboard · Excel · HTML · PDF
+
+core/quotes/pipeline.py: run() orchestrates this. Extraction of the spec and all quotes runs
+concurrently after the BOQ is read, because quote lines are mapped to BOQ items. Compliance checks
+run concurrently, one per vendor.
+
+4. Task 2 pipeline: invoice 3-way match
+---------------------------------------
+
+    PO -----> [Claude] PO extraction -----┐
+    GRN ----> [Claude] GRN extraction ----┤ (parallel, lines mapped to PO lines)
+    Invoices > [Claude] Invoice extraction┘
+                                          ▼
+              [Python] match(): duplicates → PO/GSTIN → price → qty vs GRN →
+                       qty vs PO → arithmetic → decision + payable amount
+                                          ▼
+              [Claude] Clerk notes, vendor emails, process insights
+
+5. How Claude is used
+---------------------
+
+  * Step: BOQ extraction
+    Input: XLSX (as CSV text) or PDF
+    Output schema: Boq
+    Effort: medium
+
+  * Step: Spec extraction
+    Input: Spec file(s) + BOQ list
+    Output schema: Spec (one parameter per requirement)
+    Effort: high
+
+  * Step: Quote extraction (one per vendor, parallel)
+    Input: Quote + BOQ list
+    Output schema: Quote (lines mapped to BOQ refs, terms)
+    Effort: medium
+
+  * Step: Spec compliance (one per vendor, parallel)
+    Input: Spec + offer JSON
+    Output schema: VendorCompliance
+    Effort: high
+
+  * Step: Recommendation
+    Input: Analysis JSON
+    Output schema: Recommendation
+    Effort: high
+
+  * Step: PO / GRN / invoice extraction (parallel)
+    Input: PDF / XLSX
+    Output schema: PurchaseOrder, GrnRegister, Invoice
+    Effort: medium
+
+  * Step: AP narrative
+    Input: Match result JSON
+    Output schema: APNarrative
+    Effort: high
+
+Implementation details (core/llm.py):
+
+  - Model claude-opus-5-5, overridable with the CLAUDE_MODEL environment variable.
+  - Structured outputs: client.beta.messages.parse(output_format=<Pydantic model>). Each response is
+    validated against the schema; there is no free-text parsing anywhere.
+  - Native PDF input: PDFs are sent as document content blocks, so layout and scanned pages are read
+    directly. Spreadsheets are converted to CSV text, one block per sheet.
+  - Adaptive reasoning effort: medium for transcription, high for judgement and writing.
+  - Server-side fallback (fallbacks="default") is enabled, so a safety-classifier decline is retried
+    on a suitable model within the same call.
+  - Stop reasons: refusal and max_tokens raise a clear LLMError that the UI shows. They are never
+    silently accepted.
+  - Usage accounting: tokens and an approximate cost are recorded for every call and shown in the
+    UI.
+
+Prompting choices that matter:
+
+  * Prompt: Extraction
+    Key instruction: Copy numbers exactly as printed; Indian digit grouping explained; null if not
+      stated
+    Why: Errors must survive extraction to be detected
+
+  * Prompt: Quote extraction
+    Key instruction: Map each line to a BOQ item; split advance and pre-dispatch payments
+    Why: Enables quantity checks and the cost of advance
+
+  * Prompt: Warranty field
+    Key instruction: Use the from-supply figure when both are stated
+    Why: Avoids penalising "18 months from supply or 12 from commissioning"
+
+  * Prompt: Compliance
+    Key instruction: Lower rating = deviation even if undeclared; off-list make = deviation; mark
+      unclear only when a critical parameter is genuinely absent; ignore price, quantity and GST
+    Why: Engineering judgement without double counting
+
+  * Prompt: Recommendation / AP notes
+    Key instruction: Use only the figures provided
+    Why: Numbers in prose always match the computed ones
+
+6. Data model
+-------------
+
+All shapes are Pydantic models, used as Claude's output schemas and as the application's internal
+types.
+
+Task 1 (core/quotes/schemas.py):
+
+  * Model: Boq / BoqItem
+    Key fields: ref, description, unit, qty
+
+  * Model: Spec
+    Key fields: item_requirements[] (boq_ref, parameter, required_value, mandatory),
+      commercial_requirements[] (topic, requirement)
+
+  * Model: Quote / QuoteLine
+    Key fields: boq_ref, make, qty, unit_rate, amount_printed, gst_pct; stated_subtotal; terms
+
+  * Model: CommercialTerms
+    Key fields: freight_included, advance_pct, pre_dispatch_pct, delivery_weeks, warranty_months,
+      validity_days (plus the original text of each)
+
+  * Model: VendorCompliance
+    Key fields: items[] (status: compliant / deviation / unclear / not_quoted; deviations[] with
+      severity: critical / major / minor; note), commercial[]
+
+  * Model: Recommendation
+    Key fields: executive_summary, recommended_strategy, ranking[], negotiation_points[],
+      clarifications[], risks[]
+
+Task 2 (core/ap/schemas.py):
+
+  * Model: PurchaseOrder / POLine
+    Key fields: po_no, vendor_gstin, gst_pct; lines with line, item_code, qty, rate
+
+  * Model: GrnRegister / GrnLine
+    Key fields: grn_no, invoice_ref, po_line, qty_received, qty_accepted
+
+  * Model: Invoice / InvoiceLine
+    Key fields: invoice_no, invoice_date, vendor_gstin, po_ref; lines with po_line, qty, rate,
+      taxable_value
+
+  * Model: APNarrative
+    Key fields: summary, invoices[] (explanation, vendor_email_subject, vendor_email_body),
+      process_insights[]
+
+The computed results are plain dataclasses: Analysis, VendorSummary, Cell and Issue in
+core/quotes/analysis.py; BatchResult, InvoiceResult and Exception_ in core/ap/match.py.
+
+7. Deterministic rules
+----------------------
+
+7.1 Bid evaluation (core/quotes/analysis.py)
+
+  * Check: Line arithmetic
+    Rule: qty x rate vs printed amount; tolerance max(Rs 1, 0.1%)
+    Severity: high
+
+  * Check: Stated total
+    Rule: Printed subtotal vs the sum of printed lines
+    Severity: high
+
+  * Check: Quantity
+    Rule: Quoted qty vs BOQ qty; shortfall valued at the vendor's rate
+    Severity: high
+
+  * Check: GST
+    Rule: Line GST % vs the applicable rate; impact = tax difference
+    Severity: medium
+
+  * Check: Missing item
+    Rule: BOQ item with no quoted line
+    Severity: high
+
+  * Check: Unmapped line
+    Rule: Quoted line matching no BOQ item, or two lines for one item
+    Severity: low / medium
+
+  * Check: Technical
+    Rule: Each deviation from compliance; critical and major make the item unacceptable
+    Severity: high (critical/major), low (minor)
+
+  * Check: Clarification
+    Rule: Item marked unclear: acceptable, but to confirm before the PO
+    Severity: low
+
+  * Check: Advance
+    Rule: Advance above the maximum; impact = cost of advance
+    Severity: medium
+
+  * Check: Freight
+    Rule: Freight not included; impact = freight loading
+    Severity: low
+
+  * Check: Eligibility
+    Rule: Warranty below the minimum or delivery above the required weeks
+    Severity: high
+
+Normalised cost (the comparable number, ex-GST):
+
+    normalised = Σ (BOQ qty × quoted rate)                    # bids compared at BOQ quantities
+               + Σ missing items at the highest rate quoted by any other bidder
+               + freight loading  (freight_loading_pct × base, if freight is not included)
+               + cost of advance  (base × cost_of_capital × (advance% × delivery_weeks/52
+                                                           + pre_dispatch% × 2/52))
+
+Acceptability and eligibility:
+
+  - An item is acceptable if it is compliant or unclear, or has only minor deviations.
+  - A vendor is eligible (fully acceptable) if every BOQ item is quoted and acceptable, warranty >=
+    minimum, and delivery <= required.
+
+Ranking: eligible vendors first, then by normalised cost.
+
+Split award: for each item, the cheapest acceptable offer among commercially eligible vendors. Each
+vendor's freight and advance loadings are carried pro rata. Saving = best single eligible vendor −
+split total.
+
+Negotiation targets: for each item where the best single vendor's rate exceeds the lowest acceptable
+rate from any bidder by more than 0.5%. Target = that rate; saving = difference x BOQ qty. A cheaper
+non-compliant price is never used as a benchmark.
+
+7.2 Invoice 3-way match (core/ap/match.py)
+
+Invoices are processed oldest first. On the same date, an invoice that stores received against is
+treated as the original.
+
+  * Check: Duplicate
+    Rule: Same normalised number; or same date + same lines (PO line, qty, rate); or a prefix-
+      matching number with the same value
+    Outcome: REJECT, nothing payable
+
+  * Check: PO reference
+    Rule: Invoice quotes a different PO
+    Outcome: REJECT
+
+  * Check: GSTIN
+    Rule: Vendor GSTIN differs from the PO's
+    Outcome: REJECT
+
+  * Check: Price
+    Rule: Billed rate > PO rate x (1 + tolerance), default 0.5%
+    Outcome: HOLD; pay at PO rate
+
+  * Check: Quantity vs GRN
+    Rule: Billed qty > qty accepted against this invoice
+    Outcome: HOLD; pay accepted qty
+
+  * Check: No GRN
+    Rule: No receipt recorded against the invoice
+    Outcome: HOLD; nothing payable on the line
+
+  * Check: Quantity vs PO
+    Rule: Cumulative billed > PO qty
+    Outcome: HOLD; needs PO amendment
+
+  * Check: Arithmetic
+    Rule: Printed line value != qty x rate
+    Outcome: HOLD
+
+  * Check: Unmatched line
+    Rule: Invoice line matches no PO line
+    Outcome: HOLD
+
+payable = Σ payable_qty x min(billed rate, PO rate); blocked = billed − payable.
+
+Identifiers are normalised (uppercase, non-alphanumerics removed) so KCL/26-27/1042 and
+KCL-26-27-1042 compare equal.
+
+8. Application layer
+--------------------
+
+Backend (server.py, FastAPI):
+
+  - Each run is a background job on a thread. The pipeline's progress callback appends messages to
+    the job, and the browser polls GET /api/jobs/{id} every 1.2 s. This avoids HTTP timeouts on runs
+    of 1 to 3 minutes and gives live feedback.
+  - Completed runs are kept in memory, keyed by run id. Saved runs from sample_outputs/ are loaded
+    on request.
+  - GET /api/runs/{id}?settings=... recomputes the analysis with the given rules on every call. This
+    is cheap and involves no Claude call.
+  - An optional X-Api-Key header lets a visitor use their own key for their own runs.
+  - ALLOW_SAVE=0 disables overwriting the saved sample runs on public deployments.
+
+Frontend (static/): hand-written HTML, CSS and ES-module JavaScript, with no framework and no build
+step.
+
+  - Hash routing (#/, #/quotes, #/invoices, #/architecture). Deep links such as
+    #/quotes/saved/findings open a saved run on a given tab; these are used for demos and the
+    documentation screenshots.
+  - Drag-and-drop uploads, a live progress timeline, editable rules with debounced recompute, and
+    filterable findings.
+  - Design tokens in CSS variables. Inter for UI text, Instrument Serif for headlines and figures,
+    JetBrains Mono for labels. A responsive layout down to phone width. Honours prefers-reduced-
+    motion.
+
+9. Persistence and reproducibility
+----------------------------------
+
+core/persist.py stores only Claude's outputs for a run: the extracted BOQ, spec, quotes, compliance
+and recommendation (Task 1), or the extracted PO, GRN, invoices and narrative (Task 2), plus token
+usage. Every analysis, match, view and report is recomputed from those on load. As a result:
+
+  - The dashboard, Excel, HTML and PDF reports always agree with each other and with the tested
+    engine.
+  - Changing the rules or fixing a rule bug updates saved runs without new AI calls.
+  - The API key is never written to disk by the application.
+
+10. Verification and testing
+----------------------------
+
+  * Layer: Deterministic engines
+    How it is verified: 18 tests in tests/ (pytest) against ground-truth fixtures: arithmetic,
+      totals, quantity, GST, missing items, eligibility, split award, negotiation, clarification
+      handling, all three invoice decisions, payable amounts, reports, API
+
+  * Layer: Extraction accuracy
+    How it is verified: scripts/check_extraction.py compares a live run with the data the sample
+      documents were generated from: every quantity, rate, printed amount, GST rate and subtotal,
+      the planted deviations, and the invoice decisions
+
+  * Layer: End to end
+    How it is verified: scripts/run_samples.py runs both pipelines live and writes sample_outputs/
+
+  * Layer: Results
+    How it is verified: Results_Report.pdf tabulates all 16 planted problems and whether each was
+      caught (16/16 on the recorded run)
+
+The sample documents (scripts/sample_data.py -> scripts/make_samples.py) are generated from one
+source of truth, so the expected answer for every check is known in advance.
+
+11. Failure handling
+--------------------
+
+  * Failure: No API key
+    Behaviour: Run buttons disabled; the API returns 400 with a clear message; saved runs still work
+
+  * Failure: Invalid key / rate limit / API error / network
+    Behaviour: LLMError with a specific message, shown in the progress card
+
+  * Failure: Refusal
+    Behaviour: Server-side fallback first; if the whole chain refuses, a clear error
+
+  * Failure: Output truncated (max_tokens)
+    Behaviour: Explicit error rather than partial data
+
+  * Failure: Schema-invalid output
+    Behaviour: Explicit error
+
+  * Failure: Unsupported file type
+    Behaviour: 400 with the accepted types
+
+  * Failure: Server restart
+    Behaviour: In-memory runs are lost; the UI says so and the saved runs remain available
+
+12. Security and privacy
+------------------------
+
+  - The API key is read from the environment or .env (git-ignored), or supplied per request by the
+    visitor. It is never logged, stored in run files, or returned by the API.
+  - Uploaded documents are held in memory for the duration of the run and are not written to disk.
+  - All sample data is fictitious.
+  - A public deployment with a server key lets anyone trigger paid runs. Keep ALLOW_SAVE=0, and
+    consider removing the server key so visitors supply their own, or adding authentication.
+
+13. Cost and performance
+------------------------
+
+From the recorded run on the sample documents:
+
+                      Claude calls   Tokens in / out   Approx. cost   Time
+-------------------   ------------   ---------------   ------------   ------
+Task 1 (3 quotes)     9              52,812 / 22,624   $0.66          ~2 min
+Task 2 (3 invoices)   6              18,500 / 5,439    $0.18          ~1 min
+
+Cost scales roughly linearly with the number of vendors or invoices: two calls per extra vendor, one
+per extra invoice.
+
+14. Limitations
+---------------
+
+  - Task 2 handles one purchase order per batch.
+  - Approved makes and GST rates come from the specification; in production they should come from an
+    item master.
+  - Evaluation is against the current bids only, with no historical rate benchmark.
+  - Runs are held in memory; there is no database, user accounts or audit log yet.
+  - Very large documents (hundreds of pages) would need chunking.
+
+15. Production roadmap
+----------------------
+
+  1. ERP integration (Tally / SAP Business One / Zoho Books): pull POs, GRNs and the vendor master
+     instead of uploading them.
+  2. Item master as the source of truth for approved makes, HSN codes and GST rates.
+  3. Historical rate database: benchmark every quote against past purchase prices.
+  4. Workflow: approvals, an audit trail, and email ingestion for quotes and invoices.
+  5. Evaluation set of past bids and invoices with known outcomes, run on every prompt or model
+     change.
+  6. Storage: a database for runs and documents, with user accounts and roles.
+
+####################################################################################################
+                                       PART 4 - API REFERENCE                                       
+                                       (source: docs/API.md)                                        
+####################################################################################################
+
+API REFERENCE
+=============
+
+The FastAPI server (server.py) serves the web UI and a small JSON API. Interactive OpenAPI docs are
+available at /docs on a running server.
+
+Authentication. There are no user accounts. Live runs need a Claude API key: either
+ANTHROPIC_API_KEY on the server, or an X-Api-Key: sk-ant-... header sent with the run request. All
+other endpoints need no key.
+
+GET /api/config
+---------------
+
+Server capabilities and defaults.
+
+    {
+      "model": "claude-opus-5-5",
+      "server_key": true,
+      "allow_save": true,
+      "saved": { "quotes": true, "invoices": true },
+      "samples": { "quotes": { "boq": "...", "spec": ["..."], "quotes": ["..."] }, "invoices": { ... } },
+      "defaults": {
+        "quotes":   { "expected_gst_pct": 18, "freight_loading_pct": 2.5, "cost_of_capital_pct": 12,
+                      "max_advance_pct": 20, "dispatch_to_delivery_weeks": 2,
+                      "required_delivery_weeks": 12, "min_warranty_months": 18, "min_validity_days": 30 },
+        "invoices": { "price_tolerance_pct": 0.5, "qty_tolerance_pct": 0 }
+      }
+    }
+
+POST /api/quotes/run
+--------------------
+
+Starts a Task 1 bid evaluation as a background job. The body is multipart/form-data.
+
+  * Field: use_samples
+    Type: bool
+    Notes: true uses the built-in sample package; the file fields are then ignored
+
+  * Field: settings
+    Type: JSON string
+    Notes: Optional rule overrides (keys as in defaults.quotes)
+
+  * Field: boq
+    Type: file
+    Notes: BOQ (XLSX, PDF, CSV)
+
+  * Field: spec
+    Type: file, repeatable
+    Notes: One or more specification files
+
+  * Field: quotes
+    Type: file, repeatable
+    Notes: At least two quotations, one per vendor (labelled A, B, C... in upload order)
+
+Response 200 {"job_id": "3f9c0a1b2d4e"}. Returns 400 if there is no API key or the files are
+missing.
+
+    curl -F use_samples=true http://localhost:8000/api/quotes/run
+    curl -H "X-Api-Key: $KEY" -F boq=@boq.xlsx -F spec=@spec.pdf \
+         -F quotes=@vendor1.pdf -F quotes=@vendor2.pdf http://localhost:8000/api/quotes/run
+
+POST /api/invoices/run
+----------------------
+
+Starts a Task 2 invoice match. Fields: use_samples, settings (keys as in defaults.invoices), po
+(file), grn (file), invoices (file, repeatable).
+
+GET /api/jobs/{job_id}
+----------------------
+
+Job status, with progress steps appended as the pipeline runs.
+
+    {
+      "id": "3f9c0a1b2d4e", "kind": "quotes", "status": "running",
+      "steps": [ { "t": 0.0, "msg": "Reading BOQ" },
+                 { "t": 9.4, "msg": "BOQ: 10 items. Reading specification and 3 quotes in parallel" } ],
+      "error": null, "run_id": null, "elapsed": 41.2
+    }
+
+status is running, done (then run_id is set) or error (then error has a readable message).
+
+POST /api/saved/{quotes|invoices}
+---------------------------------
+
+Loads the recorded run from sample_outputs/. Returns {"run_id": "saved-quotes"}, or 404 if there is
+none.
+
+GET /api/runs/{run_id}?settings={json}
+--------------------------------------
+
+The full result view, recomputed for the given rules with no AI call.
+
+Task 1 view:
+
+  * Key: vendors[]
+    Contents: key, name, quote_no, date, gstin, terms
+
+  * Key: boq[]
+    Contents: BOQ items
+
+  * Key: summaries[]
+    Contents: Per vendor, by rank: stated_subtotal, computed_subtotal, at_boq_qty,
+      missing_item_loading, freight_loading, advance_finance_cost, normalised_total,
+      fully_acceptable, commercially_eligible, rank, terms
+
+  * Key: matrix[]
+    Contents: Per BOQ item: cells{vendor} with quoted, make, qty, rate, amount_at_boq_qty, status,
+      acceptable, deviation_text, is_l1, is_l1_acceptable
+
+  * Key: issues[]
+    Contents: vendor, category, severity, message, boq_ref, impact_inr
+
+  * Key: best_single, best_single_total
+    Contents: Recommended single vendor and its normalised total
+
+  * Key: split
+    Contents: award[] (ref, vendor, amount), total, saving
+
+  * Key: negotiation
+    Contents: targets[] (boq_ref, current_rate, target_rate, benchmark_vendor, saving), potential
+
+  * Key: compliance, spec, recommendation
+    Contents: Claude's outputs, as stored
+
+  * Key: settings, usage, model
+    Contents: Rules applied, token usage and cost, model id
+
+Task 2 view: po, grn, batch (invoices[] with decision, billed_taxable, payable_taxable,
+blocked_taxable, lines[], exceptions[], duplicate_of; po_line_status[]; totals), narrative,
+settings, usage, model.
+
+GET /api/runs/{run_id}/report.xlsx | GET /api/runs/{run_id}/report.html
+-----------------------------------------------------------------------
+
+Downloads the Excel report (both tasks) or the HTML report (Task 1 only), for the rules given in
+?settings=.
+
+POST /api/runs/{run_id}/save
+----------------------------
+
+Writes the run to sample_outputs/ as the saved sample run. Returns 403 when ALLOW_SAVE=0.
+
+Environment variables
+---------------------
+
+Variable            Default           Purpose
+-----------------   ---------------   -------------------------------------------
+ANTHROPIC_API_KEY   (none)            Server-side Claude key; also read from .env
+CLAUDE_MODEL        claude-opus-5-5   Model override
+ALLOW_SAVE          1                 0 disables POST /api/runs/{id}/save
+PORT                8000              Port used by the Docker image
+
+
+####################################################################################################
+                                     PART 5 - SAMPLE DOCUMENTS                                      
+                                   (source: docs/SAMPLE_DATA.md)                                    
+####################################################################################################
+
+SAMPLE DOCUMENTS
+================
+
+Unicel Greens shared no documents for the assignment, and agreed by email that representative sample
+documents could be prepared instead. Every vendor, make, GSTIN, address and price is fictitious.
+Each document carries a "SAMPLE DOCUMENT - fictitious" footer.
+
+The documents are generated from a single source of truth, scripts/sample_data.py, by
+scripts/make_samples.py. The problems are planted deliberately, so the correct answer to every check
+is known in advance and the tool's output can be verified (scripts/check_extraction.py).
+
+Task 1: 11 kV / LT electrical package for a new production line
+---------------------------------------------------------------
+
+samples/task1_quotes/
+
+  * File: BOQ_Plant2_Electrical.xlsx
+    What it is: 10-item bill of quantities, RFQ UG/P2/ELEC/RFQ-014
+
+  * File: Technical_Specification.pdf
+    What it is: Item-wise technical requirements (ratings, materials, approved makes, IS standards)
+      and commercial conditions
+
+  * File: Quote_A_Voltaris.pdf
+    What it is: Voltaris Power Systems Pvt. Ltd.
+
+  * File: Quote_B_Shreeji.pdf
+    What it is: Shreeji Electro Controls
+
+  * File: Quote_C_Northgrid.pdf
+    What it is: Northgrid Switchgear & Cables LLP
+
+BOQ
+
+#    Item                                                                     Qty
+--   ----------------------------------------------------------------------   -----
+1    1000 kVA, 11/0.433 kV oil-filled distribution transformer, ONAN, Dyn11   1 No
+2    11 kV indoor VCB panel, 630 A, 25 kA for 3 s, numerical relay            1 No
+3    LT main PCC panel, 1600 A, 4-pole ACB incomer, 50 kA, form 3b            1 No
+4    APFC panel, 400 kVAr, detuned 7%                                         1 No
+5    LT power cable, 3.5C x 300 sq mm, Al, XLPE, armoured                     450 m
+6    HT power cable, 3C x 240 sq mm, Al, XLPE, armoured, 11 kV (E)            120 m
+7    LT control/power cable, 4C x 16 sq mm, Cu, XLPE, armoured                600 m
+8    Perforated GI cable tray, 300 mm, 2 mm thick                             250 m
+9    Maintenance-free chemical earthing electrode, 3 m                        12 No
+10   Installation, testing and commissioning                                  1 Lot
+
+Key commercial conditions in the spec: GST at 18%; warranty at least 18 months from supply (or 12
+from commissioning); delivery within 12 weeks; validity at least 30 days; advance at most 20%;
+freight quoted separately.
+
+Planted problems
+
+  * Vendor: A Voltaris
+    Problem: Line 5 printed Rs 5,13,000; 450 x Rs 1,180 = Rs 5,31,000
+    Expected detection: arithmetic, Rs 18,000
+
+  * Vendor: A Voltaris
+    Problem: Aluminium-wound transformer (spec: copper)
+    Expected detection: technical deviation, major
+
+  * Vendor: A Voltaris
+    Problem: Freight extra at actuals
+    Expected detection: freight loading
+
+  * Vendor: A Voltaris
+    Problem: 30% advance + 70% before dispatch
+    Expected detection: advance above 20%
+
+  * Vendor: B Shreeji
+    Problem: VCB 20 kA for 3 s (spec: 25 kA)
+    Expected detection: technical deviation, critical
+
+  * Vendor: B Shreeji
+    Problem: APFC 350 kVAr (spec: 400)
+    Expected detection: technical deviation, major
+
+  * Vendor: B Shreeji
+    Problem: LT cable quoted for 400 m (BOQ: 450)
+    Expected detection: quantity, Rs 54,750 understated
+
+  * Vendor: B Shreeji
+    Problem: GST 12% on three cable items
+    Expected detection: GST mismatch
+
+  * Vendor: B Shreeji
+    Problem: Cable tray 1.6 mm (spec: 2 mm)
+    Expected detection: technical deviation, major
+
+  * Vendor: B Shreeji
+    Problem: Earthing (item 9) not quoted
+    Expected detection: missing item, loaded
+
+  * Vendor: B Shreeji
+    Problem: 12-month warranty, 14-week delivery, 15-day validity, 50% advance
+    Expected detection: not eligible; commercial deviations
+
+  * Vendor: C Northgrid
+    Problem: Stated subtotal Rs 51,43,900 vs lines summing to Rs 50,83,900
+    Expected detection: total error, Rs 60,000 overstated
+
+Intended outcome. The cheapest-looking bid (B) is non-compliant and incomplete. A is nearly as cheap
+as C, but its transformer is aluminium-wound and its payment terms are poor. C is the only eligible
+bid. The right answer is to award C at its corrected total and negotiate using compliant rates from
+A and B.
+
+Task 2: cable purchase order with two deliveries and three invoices
+-------------------------------------------------------------------
+
+samples/task2_invoices/
+
+  * File: PO_UG-PO-2026-0912.pdf
+    What it is: PO to Kaveri Cables Ltd.: line 10 (1,000 m @ Rs 1,150), line 20 (800 m @ Rs 595),
+      line 30 (1,500 m @ Rs 78), GST 18%
+
+  * File: GRN_Register_Plant2.xlsx
+    What it is: GRN-P2-1187 (full receipt against invoice 1042) and GRN-P2-1265 (600 m of line 10,
+      400 m of line 20 with 20 m rejected, against invoice 1107)
+
+  * File: Invoice_KCL_1042.pdf
+    What it is: Matches the PO and the GRN
+
+  * File: Invoice_KCL_1107.pdf
+    What it is: Line 10 at Rs 1,195 (PO Rs 1,150); line 20 billed 400 m (380 m accepted); quantities
+      beyond the PO
+
+  * File: Invoice_KCL_1042-R.pdf
+    What it is: The same invoice as 1042, renumbered KCL-26-27-1042R
+
+Expected outcome
+
+  * Invoice: KCL/26-27/1042
+    Decision: APPROVE
+    Payable (ex-GST): Rs 17,43,000
+    Blocked (ex-GST): -
+
+  * Invoice: KCL/26-27/1107
+    Decision: HOLD
+    Payable (ex-GST): Rs 9,16,100 (at PO rate, accepted qty; pending PO amendment)
+    Blocked (ex-GST): Rs 38,900
+
+  * Invoice: KCL-26-27-1042R
+    Decision: REJECT
+    Payable (ex-GST): Rs 0
+    Blocked (ex-GST): Rs 17,43,000
+
+Batch: Rs 44.41 L billed, Rs 17.82 L blocked ex-GST (Rs 21.03 L including GST).
+
+Regenerating
+------------
+
+    python scripts/make_samples.py
+
+Edit scripts/sample_data.py to change values or plant different problems. The unit-test fixtures
+(tests/fixtures.py) read the same data, so the tests follow automatically.

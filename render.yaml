@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: unicel-procurement-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ALLOW_SAVE
+        value: "0"

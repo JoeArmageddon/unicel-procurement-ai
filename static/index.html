@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procurement Intelligence · Unicel Greens</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23173f2c'/><path d='M9 20c0-6 5-10 14-11-1 9-5 14-11 14-1.5 0-3-.4-3-3z' fill='%239fe0b4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#/">
+        <span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M9 20c0-6 5-10 14-11-1 9-5 14-11 14-1.5 0-3-.4-3-3z"/></svg></span>
+        <span><b>Procurement</b><br>Intelligence</span>
+      </a>
+      <nav class="nav">
+        <a href="#/" data-route="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
+        <div class="nav-label">Tasks</div>
+        <a href="#/quotes" data-route="quotes"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8M8 8h3"/></svg>Bid evaluation<span class="nav-num">1</span></a>
+        <a href="#/invoices" data-route="invoices"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>Invoice 3-way match<span class="nav-num">2</span></a>
+        <div class="nav-label">About</div>
+        <a href="#/architecture" data-route="architecture"><svg viewBox="0 0 24 24"><path d="M4 5h6v5H4zM14 14h6v5h-6zM14 5h6v5h-6zM7 10v4a2 2 0 0 0 2 2h5M17 10v4"/></svg>Architecture</a>
+      </nav>
+      <div class="side-foot">
+        <button class="key-btn" id="keyBtn" type="button">
+          <span class="dot" id="keyDot"></span><span id="keyLabel">Claude API</span>
+          <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 14H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        </button>
+        <div class="byline">Built by Kshitij Takiar<br>for Unicel Greens · AI Officer</div>
+      </div>
+    </aside>
+    <main class="main" id="app"></main>
+  </div>
+
+  <dialog id="keyDialog" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h3>Claude API access</h3>
+      <p class="muted" id="keyServerNote"></p>
+      <label class="field">
+        <span>Your Anthropic API key <em>(optional)</em></span>
+        <input type="password" id="keyInput" placeholder="sk-ant-..." autocomplete="off">
+      </label>
+      <p class="tiny muted">Stored only in this browser and sent with your own runs. Saved sample runs need no key.</p>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="clear" id="keyClear">Clear</button>
+        <button class="btn primary" value="save" id="keySave">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

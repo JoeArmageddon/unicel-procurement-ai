@@ -1,0 +1,1337 @@
+{
+ "boq": {
+  "project_name": "Unicel Greens Pvt. Ltd. (sample project) - Plant 2 - Electrical Package for New Production Line",
+  "items": [
+   {
+    "ref": "1",
+    "description": "1000 kVA, 11/0.433 kV oil-filled distribution transformer, ONAN, Dyn11",
+    "unit": "No",
+    "qty": 1.0
+   },
+   {
+    "ref": "2",
+    "description": "11 kV indoor VCB panel, 630 A, 25 kA for 3 s, with numerical protection relay",
+    "unit": "No",
+    "qty": 1.0
+   },
+   {
+    "ref": "3",
+    "description": "LT main PCC panel, 1600 A, 4-pole ACB incomer, 50 kA, form 3b",
+    "unit": "No",
+    "qty": 1.0
+   },
+   {
+    "ref": "4",
+    "description": "Automatic power factor correction (APFC) panel, 400 kVAr, detuned 7%",
+    "unit": "No",
+    "qty": 1.0
+   },
+   {
+    "ref": "5",
+    "description": "LT power cable, 3.5C x 300 sq mm, Al, XLPE, armoured, 1.1 kV",
+    "unit": "m",
+    "qty": 450.0
+   },
+   {
+    "ref": "6",
+    "description": "HT power cable, 3C x 240 sq mm, Al, XLPE, armoured, 11 kV (E)",
+    "unit": "m",
+    "qty": 120.0
+   },
+   {
+    "ref": "7",
+    "description": "LT control/power cable, 4C x 16 sq mm, Cu, XLPE, armoured, 1.1 kV",
+    "unit": "m",
+    "qty": 600.0
+   },
+   {
+    "ref": "8",
+    "description": "Perforated GI cable tray, 300 mm wide, 2 mm thick, with accessories",
+    "unit": "m",
+    "qty": 250.0
+   },
+   {
+    "ref": "9",
+    "description": "Maintenance-free chemical earthing electrode, 3 m, with pit and cover",
+    "unit": "No",
+    "qty": 12.0
+   },
+   {
+    "ref": "10",
+    "description": "Installation, testing and commissioning of the above",
+    "unit": "Lot",
+    "qty": 1.0
+   }
+  ]
+ },
+ "spec": {
+  "item_requirements": [
+   {
+    "boq_ref": "1",
+    "parameter": "Rating",
+    "required_value": "1000 kVA",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Voltage ratio",
+    "required_value": "11/0.433 kV",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Type",
+    "required_value": "Oil-filled distribution transformer",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Cooling",
+    "required_value": "ONAN",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Vector group",
+    "required_value": "Dyn11",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Winding material",
+    "required_value": "Electrolytic grade COPPER only",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Losses",
+    "required_value": "Energy Efficiency Level 2 as per IS 1180 (Part 1)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Tap changer",
+    "required_value": "Off-circuit tap changer, +5% to -10% in steps of 2.5%",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "1",
+    "parameter": "Approved makes",
+    "required_value": "Trivolt, Indus Transformers, Meghdoot Electricals",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Rated voltage",
+    "required_value": "11 kV",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Installation",
+    "required_value": "Indoor",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Rated current",
+    "required_value": "630 A",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Short-time rating",
+    "required_value": "25 kA for 3 s",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Breaker type",
+    "required_value": "Vacuum circuit breaker",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Breaker construction",
+    "required_value": "Draw-out type",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Protection relay",
+    "required_value": "Numerical relay (50/51, 50N/51N)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "2",
+    "parameter": "Approved makes",
+    "required_value": "Sarvak Switchgear, Northfield Controls",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Main busbar rating",
+    "required_value": "1600 A",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Busbar material",
+    "required_value": "Aluminium or copper",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Short-circuit withstand",
+    "required_value": "50 kA for 1 s",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Incomer",
+    "required_value": "1600 A 4-pole ACB",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Incomer release",
+    "required_value": "Microprocessor release",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Form of construction",
+    "required_value": "Form 3b",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "3",
+    "parameter": "Ingress protection",
+    "required_value": "IP54",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "4",
+    "parameter": "Total rating",
+    "required_value": "400 kVAr in steps",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "4",
+    "parameter": "Detuning",
+    "required_value": "7% detuned reactors",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "4",
+    "parameter": "Switching",
+    "required_value": "Thyristor or contactor switching",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "4",
+    "parameter": "Controller",
+    "required_value": "APFC relay",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Size",
+    "required_value": "3.5C x 300 sq mm",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Voltage grade",
+    "required_value": "1.1 kV",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Conductor material",
+    "required_value": "Aluminium",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Insulation",
+    "required_value": "XLPE",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Armouring",
+    "required_value": "Armoured",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Standard",
+    "required_value": "IS 7098 (Part 1)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "5",
+    "parameter": "Approved makes",
+    "required_value": "Kaveri Cables, Rathi Wires, Lumen Cables",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Size",
+    "required_value": "3C x 240 sq mm",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Voltage grade",
+    "required_value": "11 kV (E)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Conductor material",
+    "required_value": "Aluminium",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Insulation",
+    "required_value": "XLPE",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Armouring",
+    "required_value": "Armoured",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Standard",
+    "required_value": "IS 7098 (Part 2)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "6",
+    "parameter": "Approved makes",
+    "required_value": "Kaveri Cables, Rathi Wires, Lumen Cables",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Size",
+    "required_value": "4C x 16 sq mm",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Voltage grade",
+    "required_value": "1.1 kV",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Conductor material",
+    "required_value": "Copper",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Insulation",
+    "required_value": "XLPE",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Armouring",
+    "required_value": "Armoured",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Standard",
+    "required_value": "IS 7098 (Part 1)",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "7",
+    "parameter": "Approved makes",
+    "required_value": "Kaveri Cables, Rathi Wires, Lumen Cables",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "8",
+    "parameter": "Type",
+    "required_value": "Perforated",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "8",
+    "parameter": "Width",
+    "required_value": "300 mm",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "8",
+    "parameter": "Sheet thickness",
+    "required_value": "Minimum 2 mm",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "8",
+    "parameter": "Finish",
+    "required_value": "Hot-dip galvanised",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "8",
+    "parameter": "Accessories",
+    "required_value": "With accessories",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "9",
+    "parameter": "Type",
+    "required_value": "Maintenance-free chemical earthing",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "9",
+    "parameter": "Electrode material",
+    "required_value": "Copper-bonded electrode",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "9",
+    "parameter": "Electrode length",
+    "required_value": "3 m",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "9",
+    "parameter": "Standard",
+    "required_value": "IS 3043",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "9",
+    "parameter": "Pit and cover",
+    "required_value": "With pit and cover",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "10",
+    "parameter": "Scope of work",
+    "required_value": "Installation, testing and commissioning; includes laying, termination, testing as per IS",
+    "mandatory": true
+   },
+   {
+    "boq_ref": "10",
+    "parameter": "Statutory approval",
+    "required_value": "CEIG approval liaison",
+    "mandatory": true
+   }
+  ],
+  "commercial_requirements": [
+   {
+    "topic": "freight",
+    "requirement": "Prices to be quoted ex-works plus freight separately"
+   },
+   {
+    "topic": "taxes",
+    "requirement": "GST extra at applicable rate (18% for all items in this package)"
+   },
+   {
+    "topic": "warranty",
+    "requirement": "Minimum warranty: 18 months from supply or 12 months from commissioning, whichever is earlier"
+   },
+   {
+    "topic": "delivery",
+    "requirement": "Delivery required within 12 weeks of purchase order"
+   },
+   {
+    "topic": "validity",
+    "requirement": "Quotation validity minimum 30 days"
+   },
+   {
+    "topic": "payment",
+    "requirement": "Payment terms preferred: maximum 20% advance against PBG, balance on delivery"
+   },
+   {
+    "topic": "other",
+    "requirement": "Bidders shall quote against every BOQ item. Deviations from this specification must be listed explicitly in the bid; unlisted deviations may lead to rejection."
+   },
+   {
+    "topic": "other",
+    "requirement": "Bids evaluated on technical compliance first; technically acceptable bids compared on total landed cost (ex-GST, as GST input credit is available), delivery and payment terms."
+   }
+  ]
+ },
+ "quotes": {
+  "A": {
+   "vendor_name": "Voltaris Power Systems Pvt. Ltd.",
+   "quote_no": "VPS/Q/2611/087",
+   "quote_date": "2026-11-26",
+   "gstin": "06AAFCV1234K1Z9",
+   "lines": [
+    {
+     "boq_ref": "1",
+     "quoted_description": "1000 kVA 11/0.433 kV distribution transformer, ONAN, Dyn11, EEL-2, ALUMINIUM winding, OCTC +5 to -10%",
+     "make": "Trivolt",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 1385000.0,
+     "amount_printed": 1385000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "2",
+     "quoted_description": "11 kV VCB panel 630 A 25 kA 3 s, draw-out, numerical relay 50/51 50N/51N",
+     "make": "Sarvak Switchgear",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 465000.0,
+     "amount_printed": 465000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "3",
+     "quoted_description": "LT PCC 1600 A, 4P ACB incomer with microprocessor release, 50 kA, form 3b, IP54",
+     "make": "Voltaris (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 742000.0,
+     "amount_printed": 742000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "4",
+     "quoted_description": "APFC panel 400 kVAr, 7% detuned, contactor switching",
+     "make": "Voltaris (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 318000.0,
+     "amount_printed": 318000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "5",
+     "quoted_description": "3.5C x 300 sq mm Al XLPE armoured 1.1 kV cable",
+     "make": "Kaveri Cables",
+     "qty": 450.0,
+     "unit": null,
+     "unit_rate": 1180.0,
+     "amount_printed": 513000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "6",
+     "quoted_description": "3C x 240 sq mm Al XLPE armoured 11 kV (E) cable",
+     "make": "Kaveri Cables",
+     "qty": 120.0,
+     "unit": null,
+     "unit_rate": 2240.0,
+     "amount_printed": 268800.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "7",
+     "quoted_description": "4C x 16 sq mm Cu XLPE armoured 1.1 kV cable",
+     "make": "Kaveri Cables",
+     "qty": 600.0,
+     "unit": null,
+     "unit_rate": 610.0,
+     "amount_printed": 366000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "8",
+     "quoted_description": "Perforated GI cable tray 300 mm x 2 mm with accessories",
+     "make": "Local",
+     "qty": 250.0,
+     "unit": null,
+     "unit_rate": 1150.0,
+     "amount_printed": 287500.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "9",
+     "quoted_description": "Chemical earthing electrode 3 m maintenance-free with pit",
+     "make": "Local",
+     "qty": 12.0,
+     "unit": null,
+     "unit_rate": 11500.0,
+     "amount_printed": 138000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "10",
+     "quoted_description": "Installation, testing and commissioning",
+     "make": null,
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 385000.0,
+     "amount_printed": 385000.0,
+     "gst_pct": 18.0
+    }
+   ],
+   "stated_subtotal": 4868300.0,
+   "stated_grand_total": 5744594.0,
+   "terms": {
+    "freight_text": "Extra at actuals",
+    "freight_included": false,
+    "payment_text": "30% advance with PO, 70% before dispatch",
+    "advance_pct": 30.0,
+    "pre_dispatch_pct": 70.0,
+    "delivery_weeks": 10.0,
+    "warranty_text": "18 months from supply or 12 months from commissioning",
+    "warranty_months": 18.0,
+    "validity_days": 30.0
+   },
+   "vendor_listed_deviations": []
+  },
+  "B": {
+   "vendor_name": "Shreeji Electro Controls",
+   "quote_no": "SEC/2026/1143",
+   "quote_date": "2026-11-28",
+   "gstin": "24ABZPS5678L1Z2",
+   "lines": [
+    {
+     "boq_ref": "1",
+     "quoted_description": "Distribution transformer 1000 kVA 11/0.433 kV ONAN Dyn11, copper wound, EEL-2, OCTC",
+     "make": "Meghdoot Electricals",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 1495000.0,
+     "amount_printed": 1495000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "2",
+     "quoted_description": "HT VCB panel 11 kV 630 A, 20 kA for 3 s, numerical relay",
+     "make": "Northfield Controls",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 398000.0,
+     "amount_printed": 398000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "3",
+     "quoted_description": "LT main panel 1600 A ACB 4P incomer, 50 kA, form 3b, IP54",
+     "make": "Shreeji (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 655000.0,
+     "amount_printed": 655000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "4",
+     "quoted_description": "APFC panel 350 kVAr, 7% detuned reactors, thyristor switching",
+     "make": "Shreeji (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 276000.0,
+     "amount_printed": 276000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "5",
+     "quoted_description": "LT cable 3.5C x 300 sq mm Al XLPE armd 1.1 kV",
+     "make": "Rathi Wires",
+     "qty": 400.0,
+     "unit": null,
+     "unit_rate": 1095.0,
+     "amount_printed": 438000.0,
+     "gst_pct": 12.0
+    },
+    {
+     "boq_ref": "6",
+     "quoted_description": "HT cable 3C x 240 sq mm Al XLPE armd 11 kV (E)",
+     "make": "Rathi Wires",
+     "qty": 120.0,
+     "unit": null,
+     "unit_rate": 2190.0,
+     "amount_printed": 262800.0,
+     "gst_pct": 12.0
+    },
+    {
+     "boq_ref": "7",
+     "quoted_description": "4C x 16 sq mm Cu XLPE armd cable",
+     "make": "Rathi Wires",
+     "qty": 600.0,
+     "unit": null,
+     "unit_rate": 585.0,
+     "amount_printed": 351000.0,
+     "gst_pct": 12.0
+    },
+    {
+     "boq_ref": "8",
+     "quoted_description": "GI perforated cable tray 300 mm, 1.6 mm thick",
+     "make": "Local",
+     "qty": 250.0,
+     "unit": null,
+     "unit_rate": 980.0,
+     "amount_printed": 245000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "10",
+     "quoted_description": "Erection, testing and commissioning",
+     "make": null,
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 310000.0,
+     "amount_printed": 310000.0,
+     "gst_pct": 18.0
+    }
+   ],
+   "stated_subtotal": 4430800.0,
+   "stated_grand_total": 5165236.0,
+   "terms": {
+    "freight_text": "Included up to site",
+    "freight_included": true,
+    "payment_text": "50% advance with PO, 50% against proforma before dispatch",
+    "advance_pct": 50.0,
+    "pre_dispatch_pct": 50.0,
+    "delivery_weeks": 14.0,
+    "warranty_text": "12 months from supply",
+    "warranty_months": 12.0,
+    "validity_days": 15.0
+   },
+   "vendor_listed_deviations": []
+  },
+  "C": {
+   "vendor_name": "Northgrid Switchgear & Cables LLP",
+   "quote_no": "NGSC-Q-26-0419",
+   "quote_date": "2026-11-27",
+   "gstin": "07AAKFN9012M1Z5",
+   "lines": [
+    {
+     "boq_ref": "1",
+     "quoted_description": "1000 kVA 11/0.433 kV ONAN Dyn11 transformer, copper winding, IS 1180 EEL-2, OCTC +5/-10% 2.5% steps",
+     "make": "Indus Transformers",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 1540000.0,
+     "amount_printed": 1540000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "2",
+     "quoted_description": "11 kV VCB panel, 630 A, 25 kA 3 s, draw-out, numerical relay 50/51/50N/51N",
+     "make": "Sarvak Switchgear",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 489000.0,
+     "amount_printed": 489000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "3",
+     "quoted_description": "LT PCC 1600 A Cu busbar, 4P ACB 50 kA, form 3b, IP54",
+     "make": "Northgrid (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 798000.0,
+     "amount_printed": 798000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "4",
+     "quoted_description": "APFC 400 kVAr, 7% detuned, thyristor switching, APFC relay",
+     "make": "Northgrid (own make)",
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 342000.0,
+     "amount_printed": 342000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "5",
+     "quoted_description": "3.5C x 300 sq mm Al XLPE armoured cable 1.1 kV",
+     "make": "Lumen Cables",
+     "qty": 450.0,
+     "unit": null,
+     "unit_rate": 1040.0,
+     "amount_printed": 468000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "6",
+     "quoted_description": "3C x 240 sq mm Al XLPE armoured cable 11 kV (E)",
+     "make": "Lumen Cables",
+     "qty": 120.0,
+     "unit": null,
+     "unit_rate": 2080.0,
+     "amount_printed": 249600.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "7",
+     "quoted_description": "4C x 16 sq mm Cu XLPE armoured cable 1.1 kV",
+     "make": "Lumen Cables",
+     "qty": 600.0,
+     "unit": null,
+     "unit_rate": 560.0,
+     "amount_printed": 336000.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "8",
+     "quoted_description": "HDG perforated cable tray 300 mm, 2 mm, with bends and couplers",
+     "make": "Local",
+     "qty": 250.0,
+     "unit": null,
+     "unit_rate": 1210.0,
+     "amount_printed": 302500.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "9",
+     "quoted_description": "Maintenance-free chemical earthing, Cu-bonded 3 m electrode, with pit",
+     "make": "Local",
+     "qty": 12.0,
+     "unit": null,
+     "unit_rate": 12400.0,
+     "amount_printed": 148800.0,
+     "gst_pct": 18.0
+    },
+    {
+     "boq_ref": "10",
+     "quoted_description": "Installation, testing, commissioning and CEIG liaison",
+     "make": null,
+     "qty": 1.0,
+     "unit": null,
+     "unit_rate": 410000.0,
+     "amount_printed": 410000.0,
+     "gst_pct": 18.0
+    }
+   ],
+   "stated_subtotal": 5143900.0,
+   "stated_grand_total": 6059002.0,
+   "terms": {
+    "freight_text": "Included up to site",
+    "freight_included": true,
+    "payment_text": "10% advance against PBG, 90% on delivery",
+    "advance_pct": 10.0,
+    "pre_dispatch_pct": 0.0,
+    "delivery_weeks": 8.0,
+    "warranty_text": "24 months from commissioning",
+    "warranty_months": 24.0,
+    "validity_days": 45.0
+   },
+   "vendor_listed_deviations": []
+  }
+ },
+ "compliance": {
+  "A": {
+   "items": [
+    {
+     "boq_ref": "1",
+     "status": "deviation",
+     "deviations": [
+      {
+       "parameter": "Winding material",
+       "required": "Electrolytic grade COPPER only",
+       "offered": "ALUMINIUM winding",
+       "severity": "major"
+      }
+     ],
+     "note": "The offer states \"1000 kVA 11/0.433 kV distribution transformer, ONAN, Dyn11, EEL-2, ALUMINIUM winding, OCTC +5 to -10%\" (make Trivolt, approved), which contradicts the copper-only winding requirement; other parameters match."
+    },
+    {
+     "boq_ref": "2",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"11 kV VCB panel 630 A 25 kA 3 s, draw-out, numerical relay 50/51 50N/51N\" from approved make Sarvak Switchgear matches the requirement, and nothing indicates other than indoor construction."
+    },
+    {
+     "boq_ref": "3",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"LT PCC 1600 A, 4P ACB incomer with microprocessor release, 50 kA, form 3b, IP54\" matches the specification, and no approved-makes list applies to this item, so own make is acceptable."
+    },
+    {
+     "boq_ref": "4",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"APFC panel 400 kVAr, 7% detuned, contactor switching\" meets rating, detuning and switching, and an APFC relay controller is inherent to an APFC panel; no approved-makes list applies."
+    },
+    {
+     "boq_ref": "5",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"3.5C x 300 sq mm Al XLPE armoured 1.1 kV cable\" from approved make Kaveri Cables matches all stated parameters."
+    },
+    {
+     "boq_ref": "6",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"3C x 240 sq mm Al XLPE armoured 11 kV (E) cable\" from approved make Kaveri Cables matches all stated parameters."
+    },
+    {
+     "boq_ref": "7",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"4C x 16 sq mm Cu XLPE armoured 1.1 kV cable\" from approved make Kaveri Cables matches all stated parameters."
+    },
+    {
+     "boq_ref": "8",
+     "status": "compliant",
+     "deviations": [],
+     "note": "The offer \"Perforated GI cable tray 300 mm x 2 mm with accessories\" matches type, width, thickness and accessories; no approved-makes list applies, and hot-dip galvanising should be confirmed at drawing approval."
+    },
+    {
+     "boq_ref": "9",
+     "status": "unclear",
+     "deviations": [],
+     "note": "The offer \"Chemical earthing electrode 3 m maintenance-free with pit\" does not state the mandatory copper-bonded electrode material and omits the pit cover and IS 3043 compliance, so the electrode material must be confirmed."
+    },
+    {
+     "boq_ref": "10",
+     "status": "unclear",
+     "deviations": [],
+     "note": "The offer \"Installation, testing and commissioning\" does not mention the mandatory CEIG approval liaison, so its inclusion in scope must be confirmed."
+    }
+   ],
+   "commercial": [
+    {
+     "topic": "freight",
+     "required": "Prices to be quoted ex-works plus freight separately",
+     "offered": "Extra at actuals (freight not quantified)",
+     "status": "unclear"
+    },
+    {
+     "topic": "taxes",
+     "required": "GST extra at applicable rate (18%)",
+     "offered": "Not stated in vendor terms",
+     "status": "unclear"
+    },
+    {
+     "topic": "warranty",
+     "required": "Minimum 18 months from supply or 12 months from commissioning, whichever is earlier",
+     "offered": "18 months from supply or 12 months from commissioning",
+     "status": "meets"
+    },
+    {
+     "topic": "delivery",
+     "required": "Within 12 weeks of PO",
+     "offered": "10 weeks",
+     "status": "meets"
+    },
+    {
+     "topic": "validity",
+     "required": "Minimum 30 days",
+     "offered": "30 days",
+     "status": "meets"
+    },
+    {
+     "topic": "payment",
+     "required": "Maximum 20% advance against PBG, balance on delivery",
+     "offered": "30% advance with PO, 70% before dispatch",
+     "status": "deviation"
+    },
+    {
+     "topic": "other",
+     "required": "Quote every BOQ item; list all deviations explicitly in the bid",
+     "offered": "All items quoted, but no deviations listed despite the aluminium winding on item 1",
+     "status": "deviation"
+    },
+    {
+     "topic": "other",
+     "required": "Technical compliance first, then comparison on total landed cost (ex-GST), delivery and payment terms",
+     "offered": "Freight 'at actuals' prevents a firm landed-cost comparison",
+     "status": "unclear"
+    }
+   ]
+  },
+  "B": {
+   "items": [
+    {
+     "boq_ref": "1",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer 'Distribution transformer 1000 kVA 11/0.433 kV ONAN Dyn11, copper wound, EEL-2, OCTC' from approved make Meghdoot Electricals matches the spec; the OCTC tap range is not restated but nothing contradicts +5% to -10%."
+    },
+    {
+     "boq_ref": "2",
+     "status": "deviation",
+     "deviations": [
+      {
+       "parameter": "Short-time rating",
+       "required": "25 kA for 3 s",
+       "offered": "20 kA for 3 s",
+       "severity": "critical"
+      }
+     ],
+     "note": "Offer 'HT VCB panel 11 kV 630 A, 20 kA for 3 s, numerical relay' (Northfield Controls, approved) is below the required 25 kA short-time rating; draw-out construction and 50/51, 50N/51N functions are not restated."
+    },
+    {
+     "boq_ref": "3",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer 'LT main panel 1600 A ACB 4P incomer, 50 kA, form 3b, IP54' is consistent with the spec, which names no approved makes for this item; the microprocessor release and 1 s duration are not restated but nothing contradicts them."
+    },
+    {
+     "boq_ref": "4",
+     "status": "deviation",
+     "deviations": [
+      {
+       "parameter": "Total rating",
+       "required": "400 kVAr in steps",
+       "offered": "350 kVAr",
+       "severity": "major"
+      }
+     ],
+     "note": "Offer 'APFC panel 350 kVAr, 7% detuned reactors, thyristor switching' is short of the required 400 kVAr."
+    },
+    {
+     "boq_ref": "5",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer 'LT cable 3.5C x 300 sq mm Al XLPE armd 1.1 kV' from approved make Rathi Wires matches the spec."
+    },
+    {
+     "boq_ref": "6",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer 'HT cable 3C x 240 sq mm Al XLPE armd 11 kV (E)' from approved make Rathi Wires matches the spec."
+    },
+    {
+     "boq_ref": "7",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer '4C x 16 sq mm Cu XLPE armd cable' from approved make Rathi Wires is consistent with the spec; the 1.1 kV grade is not stated but is inferred for this construction."
+    },
+    {
+     "boq_ref": "8",
+     "status": "deviation",
+     "deviations": [
+      {
+       "parameter": "Sheet thickness",
+       "required": "Minimum 2 mm",
+       "offered": "1.6 mm",
+       "severity": "major"
+      }
+     ],
+     "note": "Offer 'GI perforated cable tray 300 mm, 1.6 mm thick' is below the 2 mm minimum thickness; accessories are not mentioned."
+    },
+    {
+     "boq_ref": "9",
+     "status": "not_quoted",
+     "deviations": [],
+     "note": "The vendor offer has no line for BOQ item 9 (maintenance-free chemical earthing electrode)."
+    },
+    {
+     "boq_ref": "10",
+     "status": "unclear",
+     "deviations": [],
+     "note": "Offer 'Erection, testing and commissioning' does not mention the mandatory CEIG approval liaison."
+    }
+   ],
+   "commercial": [
+    {
+     "topic": "freight",
+     "required": "Prices ex-works with freight quoted separately",
+     "offered": "Included up to site",
+     "status": "deviation"
+    },
+    {
+     "topic": "taxes",
+     "required": "GST extra at applicable rate (18%)",
+     "offered": "Not stated in offer",
+     "status": "unclear"
+    },
+    {
+     "topic": "warranty",
+     "required": "18 months from supply or 12 months from commissioning, whichever is earlier",
+     "offered": "12 months from supply",
+     "status": "deviation"
+    },
+    {
+     "topic": "delivery",
+     "required": "Within 12 weeks of PO",
+     "offered": "14 weeks",
+     "status": "deviation"
+    },
+    {
+     "topic": "validity",
+     "required": "Minimum 30 days",
+     "offered": "15 days",
+     "status": "deviation"
+    },
+    {
+     "topic": "payment",
+     "required": "Maximum 20% advance against PBG, balance on delivery",
+     "offered": "50% advance with PO, 50% against proforma before dispatch",
+     "status": "deviation"
+    },
+    {
+     "topic": "other",
+     "required": "Quote against every BOQ item; list all deviations explicitly",
+     "offered": "BOQ item 9 not quoted; no deviations listed despite deviations on items 2, 4 and 8",
+     "status": "deviation"
+    },
+    {
+     "topic": "other",
+     "required": "Technical compliance first, then total landed cost ex-GST, delivery and payment terms",
+     "offered": "Evaluation criterion only; freight is included, so landed cost can be determined",
+     "status": "meets"
+    }
+   ]
+  },
+  "C": {
+   "items": [
+    {
+     "boq_ref": "1",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"1000 kVA 11/0.433 kV ONAN Dyn11 transformer, copper winding, IS 1180 EEL-2, OCTC +5/-10% 2.5% steps\" from Indus Transformers, an approved make, which meets every listed requirement."
+    },
+    {
+     "boq_ref": "2",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"11 kV VCB panel, 630 A, 25 kA 3 s, draw-out, numerical relay 50/51/50N/51N\" from Sarvak Switchgear, an approved make, quoted against the indoor BOQ item with nothing contradicting it."
+    },
+    {
+     "boq_ref": "3",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"LT PCC 1600 A Cu busbar, 4P ACB 50 kA, form 3b, IP54\", which is consistent with the specification; no approved-makes list applies, so Northgrid own make is acceptable, and the microprocessor release can be inferred for a 1600 A ACB."
+    },
+    {
+     "boq_ref": "4",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"APFC 400 kVAr, 7% detuned, thyristor switching, APFC relay\", which meets all stated requirements; no approved-makes list applies."
+    },
+    {
+     "boq_ref": "5",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"3.5C x 300 sq mm Al XLPE armoured cable 1.1 kV\" from Lumen Cables, an approved make; IS 7098 (Part 1) is inferred for this cable type."
+    },
+    {
+     "boq_ref": "6",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"3C x 240 sq mm Al XLPE armoured cable 11 kV (E)\" from Lumen Cables, an approved make; IS 7098 (Part 2) is inferred for this cable type."
+    },
+    {
+     "boq_ref": "7",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"4C x 16 sq mm Cu XLPE armoured cable 1.1 kV\" from Lumen Cables, an approved make; IS 7098 (Part 1) is inferred for this cable type."
+    },
+    {
+     "boq_ref": "8",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"HDG perforated cable tray 300 mm, 2 mm, with bends and couplers\", which meets type, width, minimum thickness, finish and accessories; no approved-makes list applies."
+    },
+    {
+     "boq_ref": "9",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"Maintenance-free chemical earthing, Cu-bonded 3 m electrode, with pit\", which is consistent with the specification; the pit cover and IS 3043 are not restated but nothing contradicts them."
+    },
+    {
+     "boq_ref": "10",
+     "status": "compliant",
+     "deviations": [],
+     "note": "Offer states \"Installation, testing, commissioning and CEIG liaison\", which covers the full scope including statutory approval liaison."
+    }
+   ],
+   "commercial": [
+    {
+     "topic": "freight",
+     "required": "Prices to be quoted ex-works plus freight separately",
+     "offered": "Included up to site (freight not shown separately)",
+     "status": "deviation"
+    },
+    {
+     "topic": "taxes",
+     "required": "GST extra at applicable rate (18% for all items)",
+     "offered": "Not stated in vendor terms",
+     "status": "unclear"
+    },
+    {
+     "topic": "warranty",
+     "required": "Minimum 18 months from supply or 12 months from commissioning, whichever is earlier",
+     "offered": "24 months from commissioning",
+     "status": "meets"
+    },
+    {
+     "topic": "delivery",
+     "required": "Within 12 weeks of purchase order",
+     "offered": "8 weeks",
+     "status": "meets"
+    },
+    {
+     "topic": "validity",
+     "required": "Minimum 30 days",
+     "offered": "45 days",
+     "status": "meets"
+    },
+    {
+     "topic": "payment",
+     "required": "Maximum 20% advance against PBG, balance on delivery",
+     "offered": "10% advance against PBG, 90% on delivery",
+     "status": "meets"
+    },
+    {
+     "topic": "other",
+     "required": "Quote against every BOQ item; list deviations explicitly",
+     "offered": "All 10 BOQ items quoted; no deviations listed and none identified technically",
+     "status": "meets"
+    },
+    {
+     "topic": "other",
+     "required": "Technical compliance first, then total landed cost (ex-GST), delivery and payment comparison",
+     "offered": "Bid technically compliant; freight-inclusive pricing allows landed-cost comparison",
+     "status": "meets"
+    }
+   ]
+  }
+ },
+ "recommendation": {
+  "executive_summary": "We evaluated three bids against the 10-item electrical BOQ: Voltaris (A), Shreeji (B) and Northgrid (C). Award the full package to Northgrid (C). It is the only fully compliant bid (10/10 items acceptable) and the only one meeting every commercial condition: 8-week delivery, 10% advance, 24-month warranty and freight included. Its normalised cost is Rs 50,93,286, against Rs 50,58,072 for A, whose transformer is aluminium-wound and not acceptable. Shreeji's Rs 47,19,907 looks cheapest but cannot be awarded: it has three technical deviations, does not quote item 9, and fails on warranty, delivery and validity. A split award saves only Rs 77,296 on paper. Negotiating C down to benchmark rates on seven line items could save up to Rs 3,61,800.",
+  "recommended_strategy": "Award a single PO to Northgrid Switchgear & Cables LLP (C) and do not split. The modelled split gives C items 1, 5, 6 and 7 and gives A items 2, 3, 4, 8, 9 and 10. It totals Rs 50,15,990, a saving of Rs 77,296 versus C alone, but that saving is not worth the trade-offs. (1) It would put commissioning (item 10) with A while the transformer (item 1) stays with C, creating interface and accountability gaps on the critical path to energisation. (2) A's items 9 and 10 are only 'unclear', not confirmed compliant (electrode material and CEIG liaison are not stated). (3) A brings a 30% advance, freight extra, 18-month warranty and 10-week delivery versus C's 10% advance, freight included, 24 months and 8 weeks. (4) A did not declare its aluminium-winding deviation, which raises a disclosure concern. The negotiation lever on C (up to Rs 3,61,800) is about 4.7 times the split saving. Use A's and B's rates as benchmarks to pull C down rather than splitting. Before the PO, also lock C to its correct line-item total of Rs 50,83,900, not its stated Rs 51,43,900. Fallback: if C refuses to move materially, consider a split only after A confirms items 9 and 10 in writing and accepts at most 20% advance with freight included.",
+  "ranking": [
+   {
+    "vendor": "C - Northgrid Switchgear & Cables LLP",
+    "rank": 1,
+    "rationale": "Only fully compliant bid: 10/10 items acceptable, 0 critical/major issues, commercially eligible. Normalised total Rs 50,93,286, with best terms: 8 weeks delivery, 10% advance (finance cost only Rs 9,386), 24-month warranty, freight included. Lowest rate on cable items 5, 6 and 7. One flag: stated subtotal is Rs 60,000 higher than its line items, to be corrected to Rs 50,83,900."
+   },
+   {
+    "vendor": "B - Shreeji Electro Controls",
+    "rank": 2,
+    "rationale": "Ranked 2 on normalised total (Rs 47,19,907, including Rs 1,48,800 missing-item loading and Rs 85,557 advance cost) but NOT eligible for award. Technical deviations: item 2 at 20 kA vs 25 kA required (critical), item 4 at 350 vs 400 kVAr, item 8 at 1.6 mm vs 2 mm sheet. Item 9 is not quoted, item 5 quantity is short by 50 m and GST is charged at 12% on items 5-7. Commercial failures: 12-month warranty, 14-week delivery, 15-day validity, 50% advance. Useful only as a price benchmark (items 1 and 3 are compliant)."
+   },
+   {
+    "vendor": "A - Voltaris Power Systems Pvt. Ltd.",
+    "rank": 3,
+    "rationale": "Normalised total Rs 50,58,072, after loading Rs 1,22,158 freight and Rs 49,615 advance cost, and including an Rs 18,000 arithmetic correction on item 5. Item 1 transformer offered with aluminium winding against the copper requirement (major), and this deviation was not declared. Items 9 and 10 are unclear. 30% advance exceeds the 20% cap. Competitive and compliant on items 2, 3, 4 and 8, so it is the practical fallback and price benchmark."
+   }
+  ],
+  "negotiation_points": [
+   {
+    "vendor": "C",
+    "boq_ref": "1",
+    "point": "Transformer rate is above the compliant benchmark from B (Meghdoot, copper, compliant).",
+    "target": "Rs 14,95,000 (from Rs 15,40,000; saving Rs 45,000)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "2",
+    "point": "Same make (Sarvak Switchgear) offered by A at a lower price; there is no reason for the premium.",
+    "target": "Rs 4,65,000 (from Rs 4,89,000; saving Rs 24,000)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "3",
+    "point": "Largest gap. B's compliant own-make offer is far below C's rate.",
+    "target": "Rs 6,55,000 (from Rs 7,98,000; saving Rs 1,43,000)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "4",
+    "point": "A's compliant 400 kVAr offer is lower.",
+    "target": "Rs 3,18,000 (from Rs 3,42,000; saving Rs 24,000)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "8",
+    "point": "Local fabrication item; A's compliant rate is lower.",
+    "target": "Rs 1,150/unit (from Rs 1,210; saving Rs 15,000)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "9",
+    "point": "Earthing electrode; A's rate is lower.",
+    "target": "Rs 11,500/unit (from Rs 12,400; saving Rs 10,800)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": "10",
+    "point": "Installation, testing and commissioning is the second-largest gap. B's benchmark scope on CEIG liaison is unconfirmed, so A's Rs 3,85,000 is a defensible fallback anchor.",
+    "target": "Rs 3,10,000 (from Rs 4,10,000; saving Rs 1,00,000); fallback Rs 3,85,000"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": null,
+    "point": "Correct the subtotal arithmetic. Printed lines sum to Rs 50,83,900, but the stated subtotal is Rs 51,43,900. The PO must be based on line items.",
+    "target": "PO value no higher than Rs 50,83,900 before negotiated reductions (avoid the Rs 60,000 overstatement)"
+   },
+   {
+    "vendor": "C",
+    "boq_ref": null,
+    "point": "Package target across all benchmarked items.",
+    "target": "Total reduction up to Rs 3,61,800 off the Rs 50,83,900 line-item total"
+   }
+  ],
+  "clarifications": [
+   {
+    "vendor": "C",
+    "question": "Your stated subtotal (Rs 51,43,900) differs from the sum of your line items (Rs 50,83,900) by Rs 60,000. Please confirm in writing that line-item rates govern and the offer value is Rs 50,83,900."
+   },
+   {
+    "vendor": "C",
+    "question": "Confirm that item 10 (installation, testing and commissioning) explicitly includes CEIG approval liaison and inspection support."
+   },
+   {
+    "vendor": "C",
+    "question": "Confirm that prices are firm, freight and transit insurance to site are included, payment terms are 10% advance, and validity covers our PO timeline. Confirm 8-week delivery from PO."
+   },
+   {
+    "vendor": "C",
+    "question": "Confirm that the makes offered (Indus Transformers for item 1, Lumen Cables for items 5-7, Sarvak for item 2) match our approved vendor list. Confirm routine/type test certificates and FAT access for the transformer and panels."
+   },
+   {
+    "vendor": "C",
+    "question": "Confirm the item 9 earthing electrode is copper-bonded with pit cover and IS 3043 compliant. Confirm the 24-month warranty start and end basis."
+   },
+   {
+    "vendor": "A",
+    "question": "(Only if a split or fallback is considered.) Will you re-offer item 1 with an electrolytic-grade copper winding, and at what rate? Why was the aluminium deviation not declared?"
+   },
+   {
+    "vendor": "A",
+    "question": "(Only if a split or fallback is considered.) Confirm item 9 electrode material (copper-bonded), pit cover and IS 3043 compliance. Confirm item 10 includes CEIG approval liaison."
+   },
+   {
+    "vendor": "A",
+    "question": "(Only if a split or fallback is considered.) Confirm item 5 at Rs 1,180 x 450 m = Rs 5,31,000 (printed Rs 5,13,000). Will you accept a maximum 20% advance and quote freight-inclusive?"
+   }
+  ],
+  "risks": [
+   "Negotiation may yield less than Rs 3,61,800. The item 10 benchmark (B at Rs 3,10,000) has unconfirmed CEIG scope, so the realistic floor may be nearer A's Rs 3,85,000.",
+   "If C insists on its stated subtotal of Rs 51,43,900, cost rises by Rs 60,000 over the evaluated figure. Do not issue the PO until this is resolved in writing.",
+   "Single-vendor dependency on C for all 10 items. Mitigate with delivery LDs, and tie the 10% advance to an advance bank guarantee.",
+   "A split award would create interface risk: transformer with C, panels and commissioning with A. It would also expose us to A's 30% advance, freight at actuals and unclear items 9 and 10, for a saving of only Rs 77,296.",
+   "A and B both failed to declare deviations (aluminium winding; items 2, 4, 8), so their benchmarks should be used for price pressure only, not as evidence of equivalent quality.",
+   "B's 15-day validity may already have lapsed, weakening its rates as a negotiation lever. Use them promptly or rely on A's benchmarks.",
+   "B charged GST at 12% instead of 18% on cable items. B is not being awarded, but ensure C invoices at the correct 18% to avoid input-credit mismatch."
+  ]
+ },
+ "usage": {
+  "calls": 9,
+  "input_tokens": 52812,
+  "output_tokens": 22624,
+  "log": [
+   "BOQ extraction: 1356 in / 622 out (claude-opus-5-5)",
+   "Quote extraction (B): 5534 in / 1163 out (claude-opus-5-5)",
+   "Quote extraction (C): 5660 in / 1590 out (claude-opus-5-5)",
+   "Quote extraction (A): 5649 in / 1469 out (claude-opus-5-5)",
+   "Spec extraction: 4615 in / 4174 out (claude-opus-5-5)",
+   "Compliance (C): 7484 in / 2665 out (claude-opus-5-5)",
+   "Compliance (B): 7344 in / 2922 out (claude-opus-5-5)",
+   "Compliance (A): 7473 in / 3304 out (claude-opus-5-5)",
+   "Recommendation: 7697 in / 4715 out (claude-opus-5-5)"
+  ]
+ }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Results Report - AI for procurement and payables</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+@page cover { margin: 0; }
+* { box-sizing: border-box; }
+body { font: 9.6pt/1.5 "Inter", -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f1d16; margin: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3 { margin: 0; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.eyebrow { font: 500 7.6pt "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #2f8a57; }
+.muted { color: #6d7a72; }
+.cover { page: cover; height: 100vh; padding: 28mm 22mm; color: #fff; position: relative; overflow: hidden; page-break-after: always;
+  background: radial-gradient(900px 400px at 90% -10%, rgba(159,224,180,.30), transparent 60%),
+              radial-gradient(600px 300px at -10% 110%, rgba(159,224,180,.18), transparent 60%), #173f2c; }
+.cover .eyebrow { color: #9fe0b4; }
+.cover h1 { font: 400 46pt/1.02 "Instrument Serif", Georgia, serif; margin: 18mm 0 8mm; max-width: 150mm; }
+.cover h1 em { color: #9fe0b4; }
+.cover p { color: #cfe0d5; font-size: 11.5pt; max-width: 140mm; }
+.cover .stats { position: absolute; left: 22mm; right: 22mm; bottom: 46mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+.cover .stats b { display: block; font: 400 26pt/1 "Instrument Serif", Georgia, serif; color: #fff; }
+.cover .stats span { font-size: 8.5pt; color: #a9c7b4; }
+.cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 20mm; display: flex; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,.18); padding-top: 5mm; font-size: 9pt; color: #cfe0d5; }
+section { page-break-before: always; }
+section.cont { page-break-before: auto; margin-top: 9mm; }
+h2 { font: 400 24pt/1.1 "Instrument Serif", Georgia, serif; margin: 2mm 0 4mm; }
+h3 { font-size: 10.5pt; margin: 6mm 0 2.5mm; }
+p { margin: 0 0 3mm; }
+.lead { font-size: 10.5pt; color: #3b4a42; }
+.card { border: 1px solid #e2e6df; border-radius: 3mm; padding: 4mm 5mm; margin: 3mm 0; break-inside: avoid; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; border: 1px solid #e2e6df; border-radius: 3mm; overflow: hidden; break-inside: avoid; }
+.hero .main { padding: 5mm 6mm; background: #f1f8f3; }
+.hero .who { font: 400 22pt/1.1 "Instrument Serif", Georgia, serif; margin: 2mm 0 1mm; }
+.hero .kpis { display: grid; grid-template-columns: 1fr 1fr; }
+.hero .kpi { padding: 4mm 5mm; border-left: 1px solid #eef0eb; border-bottom: 1px solid #eef0eb; }
+.hero .kpi:nth-last-child(-n+2) { border-bottom: 0; }
+.kpi span { font-size: 7.8pt; color: #6d7a72; display: block; }
+.kpi b { font: 400 19pt/1.15 "Instrument Serif", Georgia, serif; }
+.good { color: #2f8a57; } .bad { color: #c2412d; } .warn { color: #b7791f; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: 2mm 0 3mm; }
+th { text-align: left; font-weight: 600; font-size: 7.2pt; text-transform: uppercase; letter-spacing: .04em; color: #6d7a72;
+  background: #f6f8f4; padding: 2mm 2.4mm; border-bottom: 1px solid #e2e6df; }
+td { padding: 2mm 2.4mm; border-bottom: 1px solid #eef0eb; vertical-align: top; }
+tr { break-inside: avoid; }
+td.r, th.r { text-align: right; } td.c { text-align: center; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; padding: .4mm 2mm; border-radius: 10mm; font-size: 7.4pt; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: #e5f5ea; color: #1d6b40; } .pill.no { background: #fbe9e5; color: #c2412d; }
+.pill.am { background: #fbf1df; color: #b7791f; } .pill.gr { background: #eef0eb; color: #3b4a42; }
+.cell-ok { background: #e9f6ed; } .cell-dev { background: #fcebe7; } .cell-nq { background: #f1f2ef; color: #8a948e; }
+.vk { display: inline-block; width: 4.2mm; height: 4.2mm; line-height: 4.2mm; text-align: center; border-radius: 1mm;
+  color: #fff; font: 600 6.8pt "JetBrains Mono", monospace; margin-right: 1.2mm; vertical-align: -.6mm; }
+.vA { background: #2c7a7b; } .vB { background: #c47f17; } .vC { background: #4c5fd5; }
+ul { margin: 0 0 3mm; padding-left: 4.5mm; } li { margin-bottom: 1.4mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.email { white-space: pre-wrap; font-size: 8.4pt; background: #fafbf8; border: 1px solid #eef0eb; border-radius: 2mm; padding: 3.5mm 4mm; color: #3b4a42; }
+.shot { width: 100%; border: 1px solid #e2e6df; border-radius: 2.5mm; margin: 2mm 0 1mm; }
+.cap { font-size: 7.8pt; color: #6d7a72; margin-bottom: 4mm; }
+.dec { font: 700 7.4pt "JetBrains Mono", monospace; letter-spacing: .06em; padding: .8mm 2.2mm; border-radius: 1.2mm; }
+.dec.APPROVE { background: #e5f5ea; color: #1d6b40; } .dec.HOLD { background: #fbf1df; color: #b7791f; } .dec.REJECT { background: #fbe9e5; color: #c2412d; }
+.check { color: #2f8a57; font-weight: 700; }
+</style></head><body>
+<div class="cover">
+  <div class="eyebrow">Unicel Greens Pvt. Ltd. · AI Officer (Founder's Office) · Assignment results</div>
+  <h1>From a stack of PDFs to a <em>defensible decision</em>.</h1>
+  <p>Two working AI applications for a manufacturer's money flows: <b>vendor bid evaluation</b> for projects, and an
+  <b>invoice 3-way match</b> for accounts payable. This report shows what they produced on a representative document set,
+  and how far each result can be trusted.</p>
+  <div class="stats">
+    <div><b>16/16</b><span>planted problems caught</span></div>
+    <div><b>₹3.62 L</b><span>negotiation potential found</span></div>
+    <div><b>₹21.03 L</b><span>stopped before payment</span></div>
+    <div><b>$0.85</b><span>Claude cost for both runs</span></div>
+  </div>
+  <div class="foot"><span>Prepared by Kshitij Takiar</span><span>18 December 2026</span></div>
+</div>
+
+<section>
+  <div class="eyebrow">Summary</div><h2>What was built, and what it found</h2>
+  <p class="lead">Unicel Greens asked for two working AI solutions. Task 1 was a manufacturing project intelligence platform
+  for vendor quotations, specifications and BOQs. Task 2 was an AI solution for another business function. Both are built as one web
+  application, with Claude (claude-opus-5-5)
+  doing the reading and judgement, and tested Python doing every calculation.</p>
+  <div class="two">
+    <div class="card"><div class="eyebrow">Task 1 · Bid evaluation</div>
+      <p style="margin-top:2mm"><b>Award to Northgrid Switchgear &amp; Cables LLP</b> at ₹50,93,286 (normalised, ex-GST),
+      the only one of three bids that meets the specification, warranty and delivery terms. The lowest-looking bid
+      (Shreeji Electro Controls, ₹47.20 L) fails on a 20 kA vs 25 kA switchgear rating, an undersized
+      capacitor bank and a missing item. Negotiating the winner to compliant competitor rates is worth up to
+      <b>₹3,61,800</b>. Splitting the order saves only ₹77,296, which is not worth the interface risk.</p></div>
+    <div class="card"><div class="eyebrow">Task 2 · Invoice 3-way match</div>
+      <p style="margin-top:2mm">Of 3 invoices worth ₹44.41 L (ex-GST), <b>1 is approved,
+      1 is held and 1 is rejected</b>. <b>₹21.03 L</b> including GST is stopped before
+      payment: a renumbered duplicate invoice, a rate billed above the PO, and material billed after stores rejected it.
+      Each exception comes with a drafted vendor email and an upstream process fix.</p></div>
+  </div>
+  <h3>How far the results can be trusted</h3>
+  <p>The sample documents were generated from known data with problems planted deliberately, so the output could be
+  checked against ground truth. A script (<span class="mono">scripts/check_extraction.py</span>) confirms that every
+  extracted quantity, rate, amount, GST rate and subtotal matches the source documents exactly.</p>
+  <table><tr><th>Document</th><th>Planted problem</th><th>Type</th><th class="c">Caught</th></tr>
+  <tr><td>Voltaris</td><td>Line 5 amount printed ₹5,13,000; 450 × ₹1,180 = ₹5,31,000</td><td>Arithmetic</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Voltaris</td><td>Aluminium-wound transformer; spec requires copper</td><td>Technical</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Voltaris</td><td>Freight &#x27;extra at actuals&#x27;; loaded for comparison</td><td>Commercial</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Voltaris</td><td>30% advance + 70% before dispatch; spec max 20% advance</td><td>Commercial</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>VCB panel 20 kA vs 25 kA required</td><td>Technical</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>APFC 350 kVAr vs 400 kVAr required</td><td>Technical</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>LT cable quoted for 400 m vs 450 m in BOQ</td><td>Quantity</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>GST at 12% on cables vs 18% applicable</td><td>GST</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>Cable tray 1.6 mm vs 2 mm minimum</td><td>Technical</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>Earthing (item 9) not quoted</td><td>Missing item</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>12-month warranty, 14-week delivery: not eligible</td><td>Commercial</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Shreeji</td><td>15-day validity vs 30 days required</td><td>Commercial</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Northgrid</td><td>Stated subtotal ₹51,43,900 vs ₹50,83,900 sum of lines</td><td>Total</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Invoice 1042</td><td>Clean invoice → approve</td><td>3-way match</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Invoice 1107</td><td>Rate ₹1,195 vs PO ₹1,150; billed 400 m vs 380 m accepted → hold</td><td>3-way match</td><td class="c"><span class=check>✓</span></td></tr><tr><td>Invoice 1042-R</td><td>Renumbered duplicate → reject</td><td>3-way match</td><td class="c"><span class=check>✓</span></td></tr>
+  </table>
+  <p class="muted">Claude also raised two genuine points that were not planted: Voltaris's quote does not confirm the
+  copper-bonded earthing electrode, or CEIG (electrical inspector) approval liaison within installation. Both appear as
+  clarifications to resolve before the PO.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Task 1 · Bid evaluation</div><h2>Recommendation</h2>
+  <div class="hero"><div class="main"><div class="eyebrow">Recommended single award</div>
+    <div class="who">Northgrid Switchgear &amp; Cables LLP</div><div class="muted">₹50,93,286 normalised · ex-GST</div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Split-award saving</span><b class="good">₹77,296</b></div>
+      <div class="kpi"><span>Negotiation potential</span><b class="good">₹3.62 L</b></div>
+      <div class="kpi"><span>High-severity findings</span><b class="bad">9</b></div>
+      <div class="kpi"><span>Bids eligible</span><b>1 of 3</b></div>
+    </div></div>
+  <h3>Executive summary <span class="muted" style="font-weight:400">(written by Claude from the computed figures)</span></h3>
+  <p>We evaluated three bids against the 10-item electrical BOQ: Voltaris (A), Shreeji (B) and Northgrid (C). Award the full package to Northgrid (C). It is the only fully compliant bid (10/10 items acceptable) and the only one meeting every commercial condition: 8-week delivery, 10% advance, 24-month warranty and freight included. Its normalised cost is Rs 50,93,286, against Rs 50,58,072 for A, whose transformer is aluminium-wound and not acceptable. Shreeji&#x27;s Rs 47,19,907 looks cheapest but cannot be awarded: it has three technical deviations, does not quote item 9, and fails on warranty, delivery and validity. A split award saves only Rs 77,296 on paper. Negotiating C down to benchmark rates on seven line items could save up to Rs 3,61,800.</p>
+  <h3>Award strategy</h3><p>Award a single PO to Northgrid Switchgear &amp; Cables LLP (C) and do not split. The modelled split gives C items 1, 5, 6 and 7 and gives A items 2, 3, 4, 8, 9 and 10. It totals Rs 50,15,990, a saving of Rs 77,296 versus C alone, but that saving is not worth the trade-offs. (1) It would put commissioning (item 10) with A while the transformer (item 1) stays with C, creating interface and accountability gaps on the critical path to energisation. (2) A&#x27;s items 9 and 10 are only &#x27;unclear&#x27;, not confirmed compliant (electrode material and CEIG liaison are not stated). (3) A brings a 30% advance, freight extra, 18-month warranty and 10-week delivery versus C&#x27;s 10% advance, freight included, 24 months and 8 weeks. (4) A did not declare its aluminium-winding deviation, which raises a disclosure concern. The negotiation lever on C (up to Rs 3,61,800) is about 4.7 times the split saving. Use A&#x27;s and B&#x27;s rates as benchmarks to pull C down rather than splitting. Before the PO, also lock C to its correct line-item total of Rs 50,83,900, not its stated Rs 51,43,900. Fallback: if C refuses to move materially, consider a split only after A confirms items 9 and 10 in writing and accepts at most 20% advance with freight included.</p>
+  <h3>Bids, normalised to a like-for-like cost (₹, ex-GST)</h3>
+  <table><tr><th>#</th><th>Vendor</th><th>Eligible</th><th class="r">Quoted</th><th class="r">At BOQ qty</th>
+    <th class="r">Missing items</th><th class="r">Freight</th><th class="r">Cost of advance</th><th class="r">Normalised</th>
+    <th>Delivery</th><th>Advance</th><th>Warranty</th></tr>
+  <tr><td>1</td><td><span class="vk vC">C</span>Northgrid Switchgear &amp; Cables LLP</td><td><span class="pill ok">Yes</span></td><td class="r num">51,43,900</td><td class="r num">50,83,900</td><td class="r num">0</td><td class="r num">0</td><td class="r num">9,386</td><td class="r num"><b>50,93,286</b></td><td>8 wk</td><td>10%</td><td>24 mo</td></tr><tr><td>2</td><td><span class="vk vB">B</span>Shreeji Electro Controls</td><td><span class="pill no">No</span></td><td class="r num">44,30,800</td><td class="r num">44,85,550</td><td class="r num">1,48,800</td><td class="r num">0</td><td class="r num">85,557</td><td class="r num"><b>47,19,907</b></td><td>14 wk</td><td>50%</td><td>12 mo</td></tr><tr><td>3</td><td><span class="vk vA">A</span>Voltaris Power Systems Pvt. Ltd.</td><td><span class="pill no">No</span></td><td class="r num">48,68,300</td><td class="r num">48,86,300</td><td class="r num">0</td><td class="r num">1,22,158</td><td class="r num">49,615</td><td class="r num"><b>50,58,072</b></td><td>10 wk</td><td>30%</td><td>18 mo</td></tr>
+  </table>
+  <p class="muted">Bids are priced at BOQ quantities so a short-quoted quantity cannot look cheaper. An unquoted item is loaded at
+  the highest rate quoted by another bidder. Unpriced freight is loaded at 2.5%, and money paid before
+  delivery is costed at 12% a year.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Task 1 · Bid evaluation</div><h2>Item-wise comparison</h2>
+  <table><tr><th>#</th><th>BOQ item</th><th class="r">Qty</th><th><span class="vk vA">A</span>Voltaris</th><th><span class="vk vB">B</span>Shreeji</th><th><span class="vk vC">C</span>Northgrid</th></tr>
+  <tr><td>1</td><td>1000 kVA, 11/0.433 kV oil-filled distribution transformer, ONAN, Dyn11</td><td class="r num">1 No</td><td class="cell-dev"><b class="num">₹13,85,000</b><br><span class="muted">Trivolt</span><br><span class=bad>Winding material: ALUMINIUM winding (req. Electrolytic grade COPPER only)</span></td><td class="cell-ok"><b class="num">₹14,95,000</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Meghdoot Electricals</span></td><td class=""><b class="num">₹15,40,000</b><br><span class="muted">Indus Transformers</span></td></tr><tr><td>2</td><td>11 kV indoor VCB panel, 630 A, 25 kA for 3 s, with numerical protection relay</td><td class="r num">1 No</td><td class="cell-ok"><b class="num">₹4,65,000</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Sarvak Switchgear</span></td><td class="cell-dev"><b class="num">₹3,98,000</b><br><span class="muted">Northfield Controls</span><br><span class=bad>Short-time rating: 20 kA for 3 s (req. 25 kA for 3 s)</span></td><td class=""><b class="num">₹4,89,000</b><br><span class="muted">Sarvak Switchgear</span></td></tr><tr><td>3</td><td>LT main PCC panel, 1600 A, 4-pole ACB incomer, 50 kA, form 3b</td><td class="r num">1 No</td><td class=""><b class="num">₹7,42,000</b><br><span class="muted">Voltaris (own make)</span></td><td class="cell-ok"><b class="num">₹6,55,000</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Shreeji (own make)</span></td><td class=""><b class="num">₹7,98,000</b><br><span class="muted">Northgrid (own make)</span></td></tr><tr><td>4</td><td>Automatic power factor correction (APFC) panel, 400 kVAr, detuned 7%</td><td class="r num">1 No</td><td class="cell-ok"><b class="num">₹3,18,000</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Voltaris (own make)</span></td><td class="cell-dev"><b class="num">₹2,76,000</b><br><span class="muted">Shreeji (own make)</span><br><span class=bad>Total rating: 350 kVAr (req. 400 kVAr in steps)</span></td><td class=""><b class="num">₹3,42,000</b><br><span class="muted">Northgrid (own make)</span></td></tr><tr><td>5</td><td>LT power cable, 3.5C x 300 sq mm, Al, XLPE, armoured, 1.1 kV</td><td class="r num">450 m</td><td class=""><b class="num">₹1,180</b><br><span class="muted">Kaveri Cables</span></td><td class=""><b class="num">₹1,095</b><br><span class="muted">Rathi Wires</span><br><span class=bad>qty 400</span></td><td class="cell-ok"><b class="num">₹1,040</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Lumen Cables</span></td></tr><tr><td>6</td><td>HT power cable, 3C x 240 sq mm, Al, XLPE, armoured, 11 kV (E)</td><td class="r num">120 m</td><td class=""><b class="num">₹2,240</b><br><span class="muted">Kaveri Cables</span></td><td class=""><b class="num">₹2,190</b><br><span class="muted">Rathi Wires</span></td><td class="cell-ok"><b class="num">₹2,080</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Lumen Cables</span></td></tr><tr><td>7</td><td>LT control/power cable, 4C x 16 sq mm, Cu, XLPE, armoured, 1.1 kV</td><td class="r num">600 m</td><td class=""><b class="num">₹610</b><br><span class="muted">Kaveri Cables</span></td><td class=""><b class="num">₹585</b><br><span class="muted">Rathi Wires</span></td><td class="cell-ok"><b class="num">₹560</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Lumen Cables</span></td></tr><tr><td>8</td><td>Perforated GI cable tray, 300 mm wide, 2 mm thick, with accessories</td><td class="r num">250 m</td><td class="cell-ok"><b class="num">₹1,150</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Local</span></td><td class="cell-dev"><b class="num">₹980</b><br><span class="muted">Local</span><br><span class=bad>Sheet thickness: 1.6 mm (req. Minimum 2 mm)</span></td><td class=""><b class="num">₹1,210</b><br><span class="muted">Local</span></td></tr><tr><td>9</td><td>Maintenance-free chemical earthing electrode, 3 m, with pit and cover</td><td class="r num">12 No</td><td class="cell-ok"><b class="num">₹11,500</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted">Local</span></td><td class="cell-nq">Not quoted</td><td class=""><b class="num">₹12,400</b><br><span class="muted">Local</span></td></tr><tr><td>10</td><td>Installation, testing and commissioning of the above</td><td class="r num">1 Lot</td><td class=""><b class="num">₹3,85,000</b><br><span class="muted"></span></td><td class="cell-ok"><b class="num">₹3,10,000</b> <span class=pill style=background:#2f8a57;color:#fff>L1</span><br><span class="muted"></span></td><td class=""><b class="num">₹4,10,000</b><br><span class="muted"></span></td></tr>
+  </table>
+  <p class="muted">Green = lowest rate that meets the specification (L1). Red = deviates from the specification.</p>
+  <h3>Negotiation targets with Northgrid Switchgear &amp; Cables LLP</h3>
+  <table><tr><th>Item</th><th class="r">Current rate</th><th class="r">Target</th><th>Benchmark (compliant offer)</th><th class="r">Saving</th></tr>
+  <tr><td>1</td><td class="r num">₹15,40,000</td><td class="r num"><b>₹14,95,000</b></td><td><span class="vk vB">B</span>Shreeji Electro Controls</td><td class="r num good"><b>₹45,000</b></td></tr><tr><td>2</td><td class="r num">₹4,89,000</td><td class="r num"><b>₹4,65,000</b></td><td><span class="vk vA">A</span>Voltaris Power Systems Pvt. Ltd.</td><td class="r num good"><b>₹24,000</b></td></tr><tr><td>3</td><td class="r num">₹7,98,000</td><td class="r num"><b>₹6,55,000</b></td><td><span class="vk vB">B</span>Shreeji Electro Controls</td><td class="r num good"><b>₹1,43,000</b></td></tr><tr><td>4</td><td class="r num">₹3,42,000</td><td class="r num"><b>₹3,18,000</b></td><td><span class="vk vA">A</span>Voltaris Power Systems Pvt. Ltd.</td><td class="r num good"><b>₹24,000</b></td></tr><tr><td>8</td><td class="r num">₹1,210</td><td class="r num"><b>₹1,150</b></td><td><span class="vk vA">A</span>Voltaris Power Systems Pvt. Ltd.</td><td class="r num good"><b>₹15,000</b></td></tr><tr><td>9</td><td class="r num">₹12,400</td><td class="r num"><b>₹11,500</b></td><td><span class="vk vA">A</span>Voltaris Power Systems Pvt. Ltd.</td><td class="r num good"><b>₹10,800</b></td></tr><tr><td>10</td><td class="r num">₹4,10,000</td><td class="r num"><b>₹3,10,000</b></td><td><span class="vk vB">B</span>Shreeji Electro Controls</td><td class="r num good"><b>₹1,00,000</b></td></tr>
+  <tr><td colspan="4"><b>Total negotiation potential</b></td><td class="r num good"><b>₹3,61,800</b></td></tr></table>
+</section>
+
+<section>
+  <div class="eyebrow">Task 1 · Bid evaluation</div><h2>Findings</h2>
+  <table><tr><th>Severity</th><th>Vendor</th><th>Item</th><th>Type</th><th>Finding</th><th class="r">₹ impact</th></tr>
+  <tr><td><span class="pill no">HIGH</span></td><td><span class="vk vA">A</span>Voltaris</td><td>1</td><td>technical</td><td>Winding material: offered ALUMINIUM winding, required Electrolytic grade COPPER only (major)</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vA">A</span>Voltaris</td><td>5</td><td>arithmetic</td><td>Line amount printed 5,13,000 but 450 x 1,180.00 = 5,31,000</td><td class="r num">₹18,000</td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td>2</td><td>technical</td><td>Short-time rating: offered 20 kA for 3 s, required 25 kA for 3 s (critical)</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td>4</td><td>technical</td><td>Total rating: offered 350 kVAr, required 400 kVAr in steps (major)</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td>5</td><td>quantity</td><td>Quoted qty 400 m vs BOQ 450 - price understated by 54,750</td><td class="r num">₹54,750</td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td>8</td><td>technical</td><td>Sheet thickness: offered 1.6 mm, required Minimum 2 mm (major)</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td>9</td><td>missing item</td><td>BOQ item 9 not quoted</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>Not eligible for award as offered: warranty 12 months (min 18), delivery 14 weeks (max 12)</td><td class="r num"></td></tr><tr><td><span class="pill no">HIGH</span></td><td><span class="vk vC">C</span>Northgrid</td><td></td><td>total</td><td>Stated subtotal 51,43,900 does not equal sum of printed lines 50,83,900 (difference 60,000)</td><td class="r num">−₹60,000</td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vA">A</span>Voltaris</td><td></td><td>commercial</td><td>other: offered &#x27;All items quoted, but no deviations listed despite the aluminium winding on item 1&#x27; vs required &#x27;Quote every BOQ item; list all deviations explicitly in the bid&#x27;</td><td class="r num"></td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vA">A</span>Voltaris</td><td></td><td>commercial</td><td>30% advance with PO (+70% before dispatch) vs max 20% advance - working-capital cost ~49,615</td><td class="r num">₹49,615</td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td>5</td><td>gst</td><td>GST charged at 12% vs 18% applicable - invoice will be short-taxed / input credit mismatch</td><td class="r num">₹26,280</td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td>6</td><td>gst</td><td>GST charged at 12% vs 18% applicable - invoice will be short-taxed / input credit mismatch</td><td class="r num">₹15,768</td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td>7</td><td>gst</td><td>GST charged at 12% vs 18% applicable - invoice will be short-taxed / input credit mismatch</td><td class="r num">₹21,060</td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>warranty: offered &#x27;12 months from supply&#x27; vs required &#x27;18 months from supply or 12 months from commissioning, whichever is earlier&#x27;</td><td class="r num"></td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>delivery: offered &#x27;14 weeks&#x27; vs required &#x27;Within 12 weeks of PO&#x27;</td><td class="r num"></td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>validity: offered &#x27;15 days&#x27; vs required &#x27;Minimum 30 days&#x27;</td><td class="r num"></td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>other: offered &#x27;BOQ item 9 not quoted; no deviations listed despite deviations on items 2, 4 and 8&#x27; vs required &#x27;Quote against every BOQ item; list all deviations explicitly&#x27;</td><td class="r num"></td></tr><tr><td><span class="pill am">MEDIUM</span></td><td><span class="vk vB">B</span>Shreeji</td><td></td><td>commercial</td><td>50% advance with PO (+50% before dispatch) vs max 20% advance - working-capital cost ~85,557</td><td class="r num">₹85,557</td></tr><tr><td><span class="pill gr">LOW</span></td><td><span class="vk vA">A</span>Voltaris</td><td>9</td><td>clarification</td><td>Offer silent on a specified parameter - confirm before PO: The offer &quot;Chemical earthing electrode 3 m maintenance-free with pit&quot; does not state the mandatory copper-bonded electrode material and omits the pit cover and IS 3043 compliance, so the electrode material must be confirmed.</td><td class="r num"></td></tr><tr><td><span class="pill gr">LOW</span></td><td><span class="vk vA">A</span>Voltaris</td><td>10</td><td>clarification</td><td>Offer silent on a specified parameter - confirm before PO: The offer &quot;Installation, testing and commissioning&quot; does not mention the mandatory CEIG approval liaison, so its inclusion in scope must be confirmed.</td><td class="r num"></td></tr><tr><td><span class="pill gr">LOW</span></td><td><span class="vk vA">A</span>Voltaris</td><td></td><td>commercial</td><td>Freight not included (&#x27;Extra at actuals&#x27;) - loaded at 2.5% = 1,22,158 for comparison</td><td class="r num">₹1,22,158</td></tr><tr><td><span class="pill gr">LOW</span></td><td><span class="vk vB">B</span>Shreeji</td><td>10</td><td>clarification</td><td>Offer silent on a specified parameter - confirm before PO: Offer &#x27;Erection, testing and commissioning&#x27; does not mention the mandatory CEIG approval liaison.</td><td class="r num"></td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="eyebrow">Task 1 · Bid evaluation</div><h2>Before issuing the PO</h2>
+  <div class="two">
+    <div><h3>Negotiation points</h3><ul><li><b>C</b> · item 1: Transformer rate is above the compliant benchmark from B (Meghdoot, copper, compliant). <span class="good">Target: Rs 14,95,000 (from Rs 15,40,000; saving Rs 45,000)</span></li><li><b>C</b> · item 2: Same make (Sarvak Switchgear) offered by A at a lower price; there is no reason for the premium. <span class="good">Target: Rs 4,65,000 (from Rs 4,89,000; saving Rs 24,000)</span></li><li><b>C</b> · item 3: Largest gap. B&#x27;s compliant own-make offer is far below C&#x27;s rate. <span class="good">Target: Rs 6,55,000 (from Rs 7,98,000; saving Rs 1,43,000)</span></li><li><b>C</b> · item 4: A&#x27;s compliant 400 kVAr offer is lower. <span class="good">Target: Rs 3,18,000 (from Rs 3,42,000; saving Rs 24,000)</span></li><li><b>C</b> · item 8: Local fabrication item; A&#x27;s compliant rate is lower. <span class="good">Target: Rs 1,150/unit (from Rs 1,210; saving Rs 15,000)</span></li><li><b>C</b> · item 9: Earthing electrode; A&#x27;s rate is lower. <span class="good">Target: Rs 11,500/unit (from Rs 12,400; saving Rs 10,800)</span></li><li><b>C</b> · item 10: Installation, testing and commissioning is the second-largest gap. B&#x27;s benchmark scope on CEIG liaison is unconfirmed, so A&#x27;s Rs 3,85,000 is a defensible fallback anchor. <span class="good">Target: Rs 3,10,000 (from Rs 4,10,000; saving Rs 1,00,000); fallback Rs 3,85,000</span></li><li><b>C</b>: Correct the subtotal arithmetic. Printed lines sum to Rs 50,83,900, but the stated subtotal is Rs 51,43,900. The PO must be based on line items. <span class="good">Target: PO value no higher than Rs 50,83,900 before negotiated reductions (avoid the Rs 60,000 overstatement)</span></li><li><b>C</b>: Package target across all benchmarked items. <span class="good">Target: Total reduction up to Rs 3,61,800 off the Rs 50,83,900 line-item total</span></li></ul></div>
+    <div><h3>Clarifications to seek</h3><ul><li><b>C</b>: Your stated subtotal (Rs 51,43,900) differs from the sum of your line items (Rs 50,83,900) by Rs 60,000. Please confirm in writing that line-item rates govern and the offer value is Rs 50,83,900.</li><li><b>C</b>: Confirm that item 10 (installation, testing and commissioning) explicitly includes CEIG approval liaison and inspection support.</li><li><b>C</b>: Confirm that prices are firm, freight and transit insurance to site are included, payment terms are 10% advance, and validity covers our PO timeline. Confirm 8-week delivery from PO.</li><li><b>C</b>: Confirm that the makes offered (Indus Transformers for item 1, Lumen Cables for items 5-7, Sarvak for item 2) match our approved vendor list. Confirm routine/type test certificates and FAT access for the transformer and panels.</li><li><b>C</b>: Confirm the item 9 earthing electrode is copper-bonded with pit cover and IS 3043 compliant. Confirm the 24-month warranty start and end basis.</li><li><b>A</b>: (Only if a split or fallback is considered.) Will you re-offer item 1 with an electrolytic-grade copper winding, and at what rate? Why was the aluminium deviation not declared?</li><li><b>A</b>: (Only if a split or fallback is considered.) Confirm item 9 electrode material (copper-bonded), pit cover and IS 3043 compliance. Confirm item 10 includes CEIG approval liaison.</li><li><b>A</b>: (Only if a split or fallback is considered.) Confirm item 5 at Rs 1,180 x 450 m = Rs 5,31,000 (printed Rs 5,13,000). Will you accept a maximum 20% advance and quote freight-inclusive?</li></ul>
+      <h3>Risks</h3><ul><li>Negotiation may yield less than Rs 3,61,800. The item 10 benchmark (B at Rs 3,10,000) has unconfirmed CEIG scope, so the realistic floor may be nearer A&#x27;s Rs 3,85,000.</li><li>If C insists on its stated subtotal of Rs 51,43,900, cost rises by Rs 60,000 over the evaluated figure. Do not issue the PO until this is resolved in writing.</li><li>Single-vendor dependency on C for all 10 items. Mitigate with delivery LDs, and tie the 10% advance to an advance bank guarantee.</li><li>A split award would create interface risk: transformer with C, panels and commissioning with A. It would also expose us to A&#x27;s 30% advance, freight at actuals and unclear items 9 and 10, for a saving of only Rs 77,296.</li><li>A and B both failed to declare deviations (aluminium winding; items 2, 4, 8), so their benchmarks should be used for price pressure only, not as evidence of equivalent quality.</li><li>B&#x27;s 15-day validity may already have lapsed, weakening its rates as a negotiation lever. Use them promptly or rely on A&#x27;s benchmarks.</li><li>B charged GST at 12% instead of 18% on cable items. B is not being awarded, but ensure C invoices at the correct 18% to avoid input-credit mismatch.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Task 2 · Finance &amp; accounts payable</div><h2>Invoice 3-way match</h2>
+  <p class="lead"><b>The problem.</b> Around project sites, part deliveries, rejected material, rate changes and re-sent invoices
+  pile up. Manual matching is slow, so invoices often get paid on the vendor's figures. The tool checks every invoice against the
+  purchase order and what stores actually accepted <i>before</i> payment.</p>
+  <div class="hero"><div class="main"><div class="eyebrow">PO UG/PO/2026/0912 · Kaveri Cables Ltd.</div>
+    <div class="who">₹21.03 L stopped before payment</div>
+    <div><span class="dec APPROVE">1 APPROVE</span> <span class="dec HOLD">1 HOLD</span> <span class="dec REJECT">1 REJECT</span></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Invoices checked</span><b>3</b></div>
+      <div class="kpi"><span>Billed (ex-GST)</span><b>₹44.41 L</b></div>
+      <div class="kpi"><span>Payable now (ex-GST)</span><b class="good">₹26.59 L</b></div>
+      <div class="kpi"><span>Blocked (ex-GST)</span><b class="bad">₹17.82 L</b></div>
+    </div></div>
+  <h3>Summary <span class="muted" style="font-weight:400">(written by Claude)</span></h3><p>Batch of 3 invoices from Kaveri Cables Ltd. against PO UG/PO/2026/0912, totalling Rs 44,41,000.00 taxable: 1 approved, 1 held and 1 rejected. Invoice KCL/26-27/1042 (Rs 17,43,000.00 taxable, Rs 20,56,740.00 incl. 18% GST) is cleared for payment. A re-numbered duplicate of that invoice (KCL-26-27-1042R, Rs 17,43,000.00 taxable) was rejected, and Rs 38,900.00 of overcharges on KCL/26-27/1107 were blocked, protecting Rs 21,02,642.00 incl. GST in total. The remaining Rs 9,16,100.00 taxable on KCL/26-27/1107 is valid at PO rate and accepted quantity, but it all relates to supplies beyond the PO quantity, so it stays on hold until the PO is amended and a corrected invoice or credit note arrives.</p>
+  <table><tr><th>Invoice</th><th>Decision</th><th class="r">Billed</th><th class="r">Payable</th><th class="r">Blocked</th><th>Exceptions</th></tr>
+  <tr><td class="mono">KCL/26-27/1042</td><td><span class="dec APPROVE">APPROVE</span></td><td class="r num">₹17,43,000</td><td class="r num">₹17,43,000</td><td class="r num bad">–</td><td>Matches PO and GRN</td></tr><tr><td class="mono">KCL-26-27-1042R</td><td><span class="dec REJECT">REJECT</span></td><td class="r num">₹17,43,000</td><td class="r num">₹0</td><td class="r num bad">₹17,43,000</td><td>Duplicate of invoice KCL/26-27/1042: same date, PO lines, quantities and value (re-numbered as KCL-26-27-1042R). Do not pay.</td></tr><tr><td class="mono">KCL/26-27/1107</td><td><span class="dec HOLD">HOLD</span></td><td class="r num">₹9,55,000</td><td class="r num">₹9,16,100</td><td class="r num bad">₹38,900</td><td>Line 10: billed at 1,195.00/m vs PO rate 1,150.00 (+3.9%) - overcharge 27,000.00<br>Line 10: cumulative billed 1600 exceeds PO quantity 1000 by 600 - needs a PO amendment before payment of the excess<br>Line 20: billed 400 but stores accepted 380 (20 rejected/short) - excess 11,900.00<br>Line 20: cumulative billed 1200 exceeds PO quantity 800 by 400 - needs a PO amendment before payment of the excess</td></tr>
+  </table>
+  <h3>Process insights</h3><ul><li>Stores accepted 600 m on line 10 and 380 m on line 20 beyond the PO quantities (cumulative accepted 1,600 m vs 1,000 m and 1,180 m vs 800 m). The GRN process should block or flag receipts that exceed the open PO quantity, rather than leaving Accounts Payable to find it at invoice stage.</li><li>Purchase should raise the PO amendment for the excess quantities, at the existing PO rates, before further supplies are accepted. Purchase should also confirm whether the vendor&#x27;s higher rate of Rs 1,195.00/m on line 10 was ever agreed (the PO rate stands at Rs 1,150.00/m).</li><li>The vendor re-submitted an identical invoice under a re-numbered reference (KCL-26-27-1042R). Duplicate checks should match on vendor, date, PO lines, quantities and amount, not just the invoice number, and such suffixed or re-formatted numbers should be flagged automatically.</li><li>On line 20, 20 m was rejected or short at receipt but still billed. Stores should share rejection notes with the vendor at the time of GRN, so that invoices are raised on accepted quantity only.</li></ul>
+</section>
+
+<section>
+  <div class="eyebrow">Task 2 · Finance &amp; accounts payable</div><h2>Drafted vendor emails</h2>
+  <div class="card"><b>Duplicate invoice KCL-26-27-1042R rejected – PO UG/PO/2026/0912</b><div class="email" style="margin-top:2mm">Dear Kaveri Cables Ltd. team,
+
+We have received your invoice KCL-26-27-1042R dated 27-Oct-2026 against our PO UG/PO/2026/0912, for Rs 17,43,000.00 (taxable).
+
+This invoice duplicates your invoice KCL/26-27/1042 of the same date. Both carry the same PO lines (10, 20 and 30), the same quantities (1,000 m, 800 m and 1,500 m) and the same taxable value. Invoice KCL/26-27/1042 has already been approved for payment. We have therefore rejected KCL-26-27-1042R, and no payment will be made against it.
+
+Please do the following:
+1. Confirm in writing that KCL-26-27-1042R is withdrawn.
+2. If this invoice was reported on the GST portal or an IRN was generated, cancel it or issue a credit note for the full value (Rs 17,43,000.00 plus GST of Rs 3,13,740.00 = Rs 20,56,740.00), so that our GST records reconcile.
+
+If KCL-26-27-1042R was meant for a separate supply, please send the related delivery challan and our GRN reference, and we will review it.
+
+Thank you for your cooperation.
+
+Regards,
+Accounts Payable, Unicel Greens Pvt. Ltd.</div></div><div class="card"><b>Invoice KCL/26-27/1107 on hold – rate and quantity discrepancies, PO UG/PO/2026/0912</b><div class="email" style="margin-top:2mm">Dear Kaveri Cables Ltd. team,
+
+We have reviewed your invoice KCL/26-27/1107 dated 17-Nov-2026 against our PO UG/PO/2026/0912 and our goods receipt. The invoice is on hold for the following reasons.
+
+1. Rate difference, PO line 10 (3.5C x 300 sq mm Al XLPE armoured cable): billed at Rs 1,195.00/m against the PO rate of Rs 1,150.00/m. On 600 m this is an overcharge of Rs 27,000.00 (taxable). We can pay only at the PO rate, i.e. Rs 6,90,000.00.
+
+2. Quantity difference, PO line 20 (4C x 16 sq mm Cu XLPE armoured cable): billed 400 m, but our stores accepted 380 m (20 m rejected/short). The excess billing is Rs 11,900.00 (taxable). The payable value is 380 m x Rs 595.00 = Rs 2,26,100.00.
+
+On this basis, the correct value of the invoice is Rs 9,16,100.00 taxable, plus GST at 18% of Rs 1,64,898.00, i.e. Rs 10,80,998.00. Please send either:
+- a credit note for Rs 38,900.00 plus GST of Rs 7,002.00 (total Rs 45,902.00), or
+- a revised invoice for Rs 9,16,100.00 taxable.
+
+3. Quantity beyond PO: the quantities in this invoice (600 m on line 10 and the accepted 380 m on line 20) are in addition to the full PO quantities already billed on invoice KCL/26-27/1042. We are processing a PO amendment for these additional quantities at the existing PO rates, and payment can be released only after the amendment is issued. Any future supplies beyond the PO quantity should be dispatched only against a written amendment.
+
+For the 20 m rejected/short on line 20, please coordinate with our stores team for replacement or collection, as applicable.
+
+Once we receive the credit note or revised invoice and the PO amendment is in place, we will process the payment promptly.
+
+Regards,
+Accounts Payable, Unicel Greens Pvt. Ltd.</div></div>
+</section>
+
+<section>
+  <div class="eyebrow">How it works</div><h2>Method and architecture</h2>
+  <img class="shot" src="file:///Users/kshitij/Projects/Job%20Applications/assignments/unicel-ai-officer/docs/screenshots/09_architecture.png" style="width:80%"><div class="cap">The Architecture page of the application.</div>
+  <div class="two">
+    <div><h3>Division of labour</h3><ul>
+      <li><b>Claude reads.</b> Native PDF and spreadsheet input is turned into schema-validated data. Numbers are copied
+      exactly as printed, so vendor errors surface instead of being silently corrected.</li>
+      <li><b>Claude judges.</b> Each offer is checked item by item against the specification, with a severity and the quoted
+      evidence for every verdict.</li>
+      <li><b>Code counts.</b> Arithmetic checks, normalisation, eligibility, savings and payable amounts are plain Python,
+      covered by 18 automated tests. The model never produces a total.</li>
+      <li><b>Claude explains.</b> The award memo and vendor emails are written only from the computed figures.</li></ul></div>
+    <div><h3>Run statistics</h3><table>
+      <tr><td>Task 1 Claude calls</td><td class="r num">9</td></tr>
+      <tr><td>Task 1 tokens (in / out)</td><td class="r num">52,812 / 22,624</td></tr>
+      <tr><td>Task 2 Claude calls</td><td class="r num">6</td></tr>
+      <tr><td>Task 2 tokens (in / out)</td><td class="r num">18,500 / 5,439</td></tr>
+      <tr><td>Approximate API cost, both tasks</td><td class="r num"><b>$0.85</b></td></tr>
+      <tr><td>Wall-clock time</td><td class="r num">about 2 min + 1 min</td></tr></table>
+      <h3>Sample documents</h3><p>All vendors, makes, GSTINs and prices are fictitious. Unicel Greens agreed by email to a
+      self-prepared representative set: an 11 kV / LT electrical package (10 BOQ items, a specification, 3 quotations)
+      and a cable purchase order with a GRN register and 3 invoices.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Appendix</div><h2>Application screens</h2>
+  <img class="shot" src="file:///Users/kshitij/Projects/Job%20Applications/assignments/unicel-ai-officer/docs/screenshots/03_bid_result.png" style="max-height:225mm;object-fit:cover;object-position:top"><div class="cap">Bid evaluation: the result of the live run.</div>
+</section>
+<section>
+  <img class="shot" src="file:///Users/kshitij/Projects/Job%20Applications/assignments/unicel-ai-officer/docs/screenshots/08_invoice_result.png" style="max-height:240mm;object-fit:cover;object-position:top"><div class="cap">Invoice 3-way match: the result of the live run.</div>
+</section>
+</body></html>

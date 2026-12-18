@@ -1,0 +1,226 @@
+{
+ "po": {
+  "po_no": "UG/PO/2026/0912",
+  "po_date": "2026-10-05",
+  "vendor_name": "Kaveri Cables Ltd.",
+  "vendor_gstin": "06AABCK4321P1Z7",
+  "gst_pct": 18.0,
+  "payment_terms": "45 days from receipt of material",
+  "lines": [
+   {
+    "line": "10",
+    "item_code": "CBL-AL-3.5x300",
+    "description": "3.5C x 300 sq mm Al XLPE armoured 1.1 kV cable",
+    "qty": 1000.0,
+    "unit": "m",
+    "rate": 1150.0
+   },
+   {
+    "line": "20",
+    "item_code": "CBL-CU-4x16",
+    "description": "4C x 16 sq mm Cu XLPE armoured 1.1 kV cable",
+    "qty": 800.0,
+    "unit": "m",
+    "rate": 595.0
+   },
+   {
+    "line": "30",
+    "item_code": "CBL-CU-2x2.5",
+    "description": "2C x 2.5 sq mm Cu PVC armoured control cable",
+    "qty": 1500.0,
+    "unit": "m",
+    "rate": 78.0
+   }
+  ]
+ },
+ "grn": {
+  "lines": [
+   {
+    "grn_no": "GRN-P2-1187",
+    "grn_date": "2026-10-28",
+    "po_no": "UG/PO/2026/0912",
+    "invoice_ref": "KCL/26-27/1042",
+    "po_line": "10",
+    "qty_received": 1000.0,
+    "qty_accepted": 1000.0,
+    "remarks": null
+   },
+   {
+    "grn_no": "GRN-P2-1187",
+    "grn_date": "2026-10-28",
+    "po_no": "UG/PO/2026/0912",
+    "invoice_ref": "KCL/26-27/1042",
+    "po_line": "20",
+    "qty_received": 800.0,
+    "qty_accepted": 800.0,
+    "remarks": null
+   },
+   {
+    "grn_no": "GRN-P2-1187",
+    "grn_date": "2026-10-28",
+    "po_no": "UG/PO/2026/0912",
+    "invoice_ref": "KCL/26-27/1042",
+    "po_line": "30",
+    "qty_received": 1500.0,
+    "qty_accepted": 1500.0,
+    "remarks": null
+   },
+   {
+    "grn_no": "GRN-P2-1265",
+    "grn_date": "2026-11-18",
+    "po_no": "UG/PO/2026/0912",
+    "invoice_ref": "KCL/26-27/1107",
+    "po_line": "10",
+    "qty_received": 600.0,
+    "qty_accepted": 600.0,
+    "remarks": null
+   },
+   {
+    "grn_no": "GRN-P2-1265",
+    "grn_date": "2026-11-18",
+    "po_no": "UG/PO/2026/0912",
+    "invoice_ref": "KCL/26-27/1107",
+    "po_line": "20",
+    "qty_received": 400.0,
+    "qty_accepted": 380.0,
+    "remarks": "Damaged drum end - 20 m cut and rejected"
+   }
+  ]
+ },
+ "invoices": [
+  {
+   "invoice_no": "KCL/26-27/1042",
+   "invoice_date": "2026-10-27",
+   "vendor_name": "Kaveri Cables Ltd.",
+   "vendor_gstin": "06AABCK4321P1Z7",
+   "po_ref": "UG/PO/2026/0912",
+   "lines": [
+    {
+     "po_line": "10",
+     "description": "3.5C x 300 sq mm Al XLPE armd cable",
+     "qty": 1000.0,
+     "rate": 1150.0,
+     "taxable_value": 1150000.0
+    },
+    {
+     "po_line": "20",
+     "description": "4C x 16 sq mm Cu XLPE armd cable",
+     "qty": 800.0,
+     "rate": 595.0,
+     "taxable_value": 476000.0
+    },
+    {
+     "po_line": "30",
+     "description": "2C x 2.5 sq mm Cu PVC armd cable",
+     "qty": 1500.0,
+     "rate": 78.0,
+     "taxable_value": 117000.0
+    }
+   ],
+   "taxable_total": 1743000.0,
+   "tax_total": 313740.0,
+   "invoice_total": 2056740.0
+  },
+  {
+   "invoice_no": "KCL/26-27/1107",
+   "invoice_date": "2026-11-17",
+   "vendor_name": "Kaveri Cables Ltd.",
+   "vendor_gstin": "06AABCK4321P1Z7",
+   "po_ref": "UG/PO/2026/0912",
+   "lines": [
+    {
+     "po_line": "10",
+     "description": "3.5C x 300 sq mm Al XLPE armd cable",
+     "qty": 600.0,
+     "rate": 1195.0,
+     "taxable_value": 717000.0
+    },
+    {
+     "po_line": "20",
+     "description": "4C x 16 sq mm Cu XLPE armd cable",
+     "qty": 400.0,
+     "rate": 595.0,
+     "taxable_value": 238000.0
+    }
+   ],
+   "taxable_total": 955000.0,
+   "tax_total": 171900.0,
+   "invoice_total": 1126900.0
+  },
+  {
+   "invoice_no": "KCL-26-27-1042R",
+   "invoice_date": "2026-10-27",
+   "vendor_name": "Kaveri Cables Ltd.",
+   "vendor_gstin": "06AABCK4321P1Z7",
+   "po_ref": "UG/PO/2026/0912",
+   "lines": [
+    {
+     "po_line": "10",
+     "description": "3.5C x 300 sq mm Al XLPE armd cable",
+     "qty": 1000.0,
+     "rate": 1150.0,
+     "taxable_value": 1150000.0
+    },
+    {
+     "po_line": "20",
+     "description": "4C x 16 sq mm Cu XLPE armd cable",
+     "qty": 800.0,
+     "rate": 595.0,
+     "taxable_value": 476000.0
+    },
+    {
+     "po_line": "30",
+     "description": "2C x 2.5 sq mm Cu PVC armd cable",
+     "qty": 1500.0,
+     "rate": 78.0,
+     "taxable_value": 117000.0
+    }
+   ],
+   "taxable_total": 1743000.0,
+   "tax_total": 313740.0,
+   "invoice_total": 2056740.0
+  }
+ ],
+ "narrative": {
+  "summary": "Batch of 3 invoices from Kaveri Cables Ltd. against PO UG/PO/2026/0912, totalling Rs 44,41,000.00 taxable: 1 approved, 1 held and 1 rejected. Invoice KCL/26-27/1042 (Rs 17,43,000.00 taxable, Rs 20,56,740.00 incl. 18% GST) is cleared for payment. A re-numbered duplicate of that invoice (KCL-26-27-1042R, Rs 17,43,000.00 taxable) was rejected, and Rs 38,900.00 of overcharges on KCL/26-27/1107 were blocked, protecting Rs 21,02,642.00 incl. GST in total. The remaining Rs 9,16,100.00 taxable on KCL/26-27/1107 is valid at PO rate and accepted quantity, but it all relates to supplies beyond the PO quantity, so it stays on hold until the PO is amended and a corrected invoice or credit note arrives.",
+  "invoices": [
+   {
+    "invoice_no": "KCL/26-27/1042",
+    "explanation": "This invoice fully matches PO UG/PO/2026/0912 and the GRN on all three lines: quantities, rates and value agree, for Rs 17,43,000.00 taxable. Release it for payment per terms (Rs 20,56,740.00 incl. 18% GST, subject to TDS as applicable). This is the original invoice, so it must not be paid again under any other number.",
+    "vendor_email_subject": null,
+    "vendor_email_body": null
+   },
+   {
+    "invoice_no": "KCL-26-27-1042R",
+    "explanation": "This is a duplicate of approved invoice KCL/26-27/1042. It has the same date (27-Oct-2026), PO lines, quantities and value (Rs 17,43,000.00 taxable), and has only been re-numbered with an 'R' suffix. Reject it, mark it as a duplicate in the system so it cannot be paid, and ask the vendor to withdraw it and cancel it on the GST portal so that no ITC mismatch arises.",
+    "vendor_email_subject": "Duplicate invoice KCL-26-27-1042R rejected \u2013 PO UG/PO/2026/0912",
+    "vendor_email_body": "Dear Kaveri Cables Ltd. team,\n\nWe have received your invoice KCL-26-27-1042R dated 27-Oct-2026 against our PO UG/PO/2026/0912, for Rs 17,43,000.00 (taxable).\n\nThis invoice duplicates your invoice KCL/26-27/1042 of the same date. Both carry the same PO lines (10, 20 and 30), the same quantities (1,000 m, 800 m and 1,500 m) and the same taxable value. Invoice KCL/26-27/1042 has already been approved for payment. We have therefore rejected KCL-26-27-1042R, and no payment will be made against it.\n\nPlease do the following:\n1. Confirm in writing that KCL-26-27-1042R is withdrawn.\n2. If this invoice was reported on the GST portal or an IRN was generated, cancel it or issue a credit note for the full value (Rs 17,43,000.00 plus GST of Rs 3,13,740.00 = Rs 20,56,740.00), so that our GST records reconcile.\n\nIf KCL-26-27-1042R was meant for a separate supply, please send the related delivery challan and our GRN reference, and we will review it.\n\nThank you for your cooperation.\n\nRegards,\nAccounts Payable, Unicel Greens Pvt. Ltd."
+   },
+   {
+    "invoice_no": "KCL/26-27/1107",
+    "explanation": "Two overcharges are blocked:\n- Line 10 is billed at Rs 1,195.00/m against the PO rate of Rs 1,150.00/m, an overcharge of Rs 27,000.00 on 600 m.\n- Line 20 bills 400 m, but stores accepted only 380 m, an excess of Rs 11,900.00.\nThe corrected value is Rs 9,16,100.00 taxable. However, the entire 600 m on line 10 and the 380 m accepted on line 20 exceed the PO quantities (1,000 m and 800 m, both already covered by KCL/26-27/1042). Keep the whole invoice on hold until (a) Purchase issues a PO amendment for the additional quantities at PO rates and (b) the vendor sends a credit note for Rs 38,900.00 + GST or a revised invoice for Rs 9,16,100.00 taxable.",
+    "vendor_email_subject": "Invoice KCL/26-27/1107 on hold \u2013 rate and quantity discrepancies, PO UG/PO/2026/0912",
+    "vendor_email_body": "Dear Kaveri Cables Ltd. team,\n\nWe have reviewed your invoice KCL/26-27/1107 dated 17-Nov-2026 against our PO UG/PO/2026/0912 and our goods receipt. The invoice is on hold for the following reasons.\n\n1. Rate difference, PO line 10 (3.5C x 300 sq mm Al XLPE armoured cable): billed at Rs 1,195.00/m against the PO rate of Rs 1,150.00/m. On 600 m this is an overcharge of Rs 27,000.00 (taxable). We can pay only at the PO rate, i.e. Rs 6,90,000.00.\n\n2. Quantity difference, PO line 20 (4C x 16 sq mm Cu XLPE armoured cable): billed 400 m, but our stores accepted 380 m (20 m rejected/short). The excess billing is Rs 11,900.00 (taxable). The payable value is 380 m x Rs 595.00 = Rs 2,26,100.00.\n\nOn this basis, the correct value of the invoice is Rs 9,16,100.00 taxable, plus GST at 18% of Rs 1,64,898.00, i.e. Rs 10,80,998.00. Please send either:\n- a credit note for Rs 38,900.00 plus GST of Rs 7,002.00 (total Rs 45,902.00), or\n- a revised invoice for Rs 9,16,100.00 taxable.\n\n3. Quantity beyond PO: the quantities in this invoice (600 m on line 10 and the accepted 380 m on line 20) are in addition to the full PO quantities already billed on invoice KCL/26-27/1042. We are processing a PO amendment for these additional quantities at the existing PO rates, and payment can be released only after the amendment is issued. Any future supplies beyond the PO quantity should be dispatched only against a written amendment.\n\nFor the 20 m rejected/short on line 20, please coordinate with our stores team for replacement or collection, as applicable.\n\nOnce we receive the credit note or revised invoice and the PO amendment is in place, we will process the payment promptly.\n\nRegards,\nAccounts Payable, Unicel Greens Pvt. Ltd."
+   }
+  ],
+  "process_insights": [
+   "Stores accepted 600 m on line 10 and 380 m on line 20 beyond the PO quantities (cumulative accepted 1,600 m vs 1,000 m and 1,180 m vs 800 m). The GRN process should block or flag receipts that exceed the open PO quantity, rather than leaving Accounts Payable to find it at invoice stage.",
+   "Purchase should raise the PO amendment for the excess quantities, at the existing PO rates, before further supplies are accepted. Purchase should also confirm whether the vendor's higher rate of Rs 1,195.00/m on line 10 was ever agreed (the PO rate stands at Rs 1,150.00/m).",
+   "The vendor re-submitted an identical invoice under a re-numbered reference (KCL-26-27-1042R). Duplicate checks should match on vendor, date, PO lines, quantities and amount, not just the invoice number, and such suffixed or re-formatted numbers should be flagged automatically.",
+   "On line 20, 20 m was rejected or short at receipt but still billed. Stores should share rejection notes with the vendor at the time of GRN, so that invoices are raised on accepted quantity only."
+  ]
+ },
+ "usage": {
+  "calls": 6,
+  "input_tokens": 18500,
+  "output_tokens": 5439,
+  "log": [
+   "PO extraction: 3233 in / 336 out (claude-opus-5-5)",
+   "Invoice extraction (Invoice_KCL_1107.pdf): 3448 in / 258 out (claude-opus-5-5)",
+   "Invoice extraction (Invoice_KCL_1042-R.pdf): 3511 in / 323 out (claude-opus-5-5)",
+   "Invoice extraction (Invoice_KCL_1042.pdf): 3508 in / 419 out (claude-opus-5-5)",
+   "GRN extraction: 1718 in / 523 out (claude-opus-5-5)",
+   "Exception notes: 3082 in / 3580 out (claude-opus-5-5)"
+  ]
+ }
+}
