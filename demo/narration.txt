@@ -1,0 +1,56 @@
+DEMO VIDEO NARRATION SCRIPT
+
+[1] Procurement Intelligence · Unicel Greens AI Officer assignment  (14s)
+Procurement Intelligence. An assignment for the AI Officer role at Unicel Greens, by Kshitij Takiar.
+Two working tools for a manufacturer's money flows: bid evaluation for projects, and invoice
+matching for accounts payable.
+
+[2] One design: Claude reads and judges, tested code computes every number  (13s)
+Both tools follow one design. Claude reads the documents and makes the engineering judgement calls.
+Every rupee figure is calculated by tested code, so the numbers can be audited, and the model never
+produces a total.
+
+[3] Task 1 · Bid evaluation: BOQ, specification and three vendor quotations  (20s)
+Task one is bid evaluation. The sample is an electrical package for a new production line: a ten
+item bill of quantities, a technical specification, and three vendor quotations, as normal Excel and
+PDF files. You can also upload your own. A live run takes about two minutes, so here we open the
+recorded live run.
+
+[4] The cheapest-looking bid is not the right one  (33s)
+The cheapest looking bid is not the right one. Northgrid is the only bid that meets the
+specification, warranty and delivery terms. Bids are compared on a like for like cost: priced at BOQ
+quantities, with missing items, freight, and the cost of paying advances added in. Splitting the
+order would save only seventy seven thousand rupees, while negotiating to compliant competitor rates
+is worth three point six lakh. The comparison shows every line. Green is the lowest compliant rate.
+Red is a deviation, such as a twenty kilo amp panel offered against a twenty five kilo amp
+specification.
+
+[5] Every discrepancy, with severity and rupee impact  (22s)
+Every problem is listed with its severity and rupee impact: an arithmetic error in one quote, a
+total overstated by sixty thousand rupees in another, a short quoted cable length, the wrong GST
+rate, and a missing item. Claude also flagged two real gaps that nobody planted: the earthing
+electrode material, and the electrical inspector approval, which the quote does not confirm.
+
+[6] Split award vs negotiation targets, benchmarked only on compliant offers  (10s)
+The savings view compares a single award with a split award, and sets line by line negotiation
+targets, benchmarked only against offers that meet the specification.
+
+[7] Award memo written by Claude from the computed figures  (10s)
+Claude then writes the award memo from the computed figures: the ranking, negotiation points with
+targets, questions to clarify before the purchase order, and the risks.
+
+[8] Task 2 · Invoice 3-way match: Rs 21 lakh stopped before payment  (29s)
+Task two is in finance. Invoices are often paid on the vendor's figures, because checking them
+against the purchase order and what stores actually accepted is slow. This tool reads the purchase
+order, the goods receipt register and the invoices, and matches them line by line. One invoice is
+approved. One is held, for an overcharged rate and billing beyond the accepted quantity. One is
+rejected as a renumbered duplicate. Twenty one lakh rupees is stopped before payment, and every
+exception comes with a ready to send email to the vendor.
+
+[9] Schema-validated · numbers copied as printed · tested · 16/16 planted problems caught  (18s)
+Why it can be trusted. Outputs are schema validated. Numbers are copied exactly as printed, so
+vendor errors surface. And the money logic is covered by automated tests. On sixteen deliberately
+planted problems, the tool caught all sixteen. A full run of both tasks costs under one dollar.
+
+[10] github.com/JoeArmageddon/unicel-procurement-ai  (5s)
+The code, documentation and results report are on GitHub. Thank you.
